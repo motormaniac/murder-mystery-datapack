@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "touched": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": { "direct_entity": { "minecraft:entity_type": "minecraft:player" } }
+        }
+      }
+    }
+  },
+  "rewards": { "function": "myst:touch/on_player" }
+}
