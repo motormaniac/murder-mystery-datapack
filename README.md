@@ -9,15 +9,26 @@ Minecraft 26.3 datapack and resource pack, deployed with [Git Pack Manager](http
 Test that it loaded with `/function myst:hello_world`.
 
 ## Server setup
+These steps were tested on UltraServers.
+
+### Install and configure
 1. Install Git Pack Manager and MESH Lib, then start the server once to generate the configs.
-2. In `config/mesh-lib/main.json`, set the http port to the server's Minecraft port. Only set the export port if a reverse proxy or published port differs from it; otherwise leave it null.
+2. In `config/mesh-lib/main.json`, set `httpPort` to the same port as `server-port` in `server.properties` (UltraServers sets `server-port` for you). MESH Lib is disabled until `httpPort` is set.
 3. In `config/git-pack-manager/main.json`, change these values and leave the rest as generated:
-    - `serverInfo.publicIp`: the address players connect to
+    - `serverInfo.publicIp`: the server's IP address
     - `repositoryInfo.url`: `https://github.com/motormaniac/murder-mystery-datapack`
     - `repositoryInfo.branch`: `main` (the default is `master`)
-    - `dataPackProvider.enabled`: `true` (the default is `false`)
-4. Restart the server and run `/git-pack-manager trigger-update`.
-5. To update on every push, add a GitHub webhook with the payload URL `http://{publicIp}:{port}/git-pack-manager/`.
+    - `enabled`: `true` for both the resource pack and data pack providers
+4. Restart the server and run `/git-pack-manager trigger-update` to pull the packs.
+5. Run `/datapack enable` and press Tab to pick murder-mystery. This is only needed once per world. `/datapack list` shows whether it is enabled.
+
+### Update automatically on push
+1. In the UltraServers **Network** tab, create a new port and enable "unfiltered" to allow HTTP traffic.
+2. In the GitHub repo, go to **Settings > Webhooks > Add webhook** and set:
+    - **Payload URL**: `http://{ip_address}:{port}/git-pack-manager`, using the new port from step 1. A slash at the end is optional.
+    - **Content type**: either option works, because Git Pack Manager doesn't read the payload.
+    - **SSL verification**: leave it enabled (not tested with it disabled).
+3. Push a commit to test it. GitHub shows the server's response under **Recent Deliveries** in the webhook's settings.
 
 ## Single player testing
 Create a world in the Murder Mystery Modrinth profile, then run `link.bat "World Name"` from this folder. It links the packs into the game, so edits here only need `/reload` (datapack) or F3+T (resource pack). The links must not already exist.
