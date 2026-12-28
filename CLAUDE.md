@@ -22,3 +22,7 @@ Start every `.mcfunction` file with a comment explaining, at a high level, what 
 ```mcfunction
 # Called as the color station's marker, at the center of its chest, every tick.
 ```
+
+## Testing
+- Don't test entity interactions, such as players punching each other, on a server. The user tests these manually, so say what needs to be checked in game.
+- Running a local Java server is fine for testing scoreboard values and tag logic.
