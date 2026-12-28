@@ -1,5 +1,8 @@
 # Called as a player who was just punched. They are tagged myst.tapped and the puncher is tagged myst.tapper.
 # Takes both of their IDs, and decides whether the punch is a handshake, a new tap, or not allowed.
+
+# The .{tapper}_{tapped} score tracks when that player's tap on the other expires.
+
 execute store result score .now myst run time query gametime
 
 # Tapping back is allowed even on cooldown, so check it first.
