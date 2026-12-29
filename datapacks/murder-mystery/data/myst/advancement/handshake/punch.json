@@ -1,7 +1,7 @@
 {
   "criteria": {
-    "tapped": {
-      "trigger": "minecraft:entity_hurt_player",
+    "punch": {
+      "trigger": "minecraft:player_hurt_entity",
       "conditions": {
         "damage": {
           "type": {
@@ -12,5 +12,5 @@
       }
     }
   },
-  "rewards": { "function": "myst:handshake/tapped" }
+  "rewards": { "function": "myst:handshake/punch" }
 }
