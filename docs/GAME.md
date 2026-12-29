@@ -26,7 +26,7 @@ You're in a mansion with a group of characters, and two of them are killers. Eac
 ## 2. Who's in the game
 - **Character:** any player or NPC. Rules that say "character" apply to both.
 - **Good characters** try to find the killer. Most have a [role](#8-roles) with an ability.
-- **Killers** are the evil characters. There are always exactly two, in every game and preset, and everyone knows there are two. They're chosen secretly at random. They can be NPCs, so it's possible that no human player is evil.
+- **Killers** are the evil characters. There are always exactly two, in every game and preset, and everyone knows there are two. They're chosen secretly at random, and every player and NPC has the same chance. They can be NPCs, so it's possible that no human player is evil.
 - Each killer gets a [class](#killer-classes) chosen at random: **Butcher** or **Witch**. Both killers can share a class.
 - Killers know who each other are. An NPC killer won't try to kill another killer.
 - **NPCs** mimic players in almost every way: they wander, shake hands, have roles, report bodies, vote, die, and can be banished. The main differences are that their roles are public and that players can [control](#controlling-npcs) them.
@@ -61,7 +61,7 @@ Handshakes are the most important action in the game. Most information comes fro
 - Shaking hands with the same character again in a round doesn't count twice.
 - NPCs return a tap after a short delay. They also start handshakes, and try to shake every character's hand they can.
 
-**Using a tap ability:** an ability that says "tap someone" must be armed first, so an ordinary handshake can't set it off. Every character carries the same item for arming, so holding it reveals nothing.
+**Using a tap ability:** an ability that says "tap someone" must be armed first, so an ordinary handshake can't set it off. Every character carries the same item for arming, so holding it reveals nothing. The first test will try [hotbar slots](#activating-abilities) instead of an item. **(proposed)**
 
 ### Handshake cooldown
 - After a handshake, both characters go on cooldown for 10 seconds **(default)**.
@@ -126,6 +126,8 @@ Coins give everyone a small reason to move around the map. They stand in for tas
 - Ghosts can't collect coins. **(default)**
 
 ### Tasks (Phase 3)
+**On hold.** We're ignoring tasks for now.
+
 Tasks replace or join coins later. They put you at risk while you do them.
 
 - A task covers your screen, so it's hard to see the killer coming.
@@ -134,7 +136,7 @@ Tasks replace or join coins later. They put you at risk while you do them.
 - Finishing tasks doesn't win the game. What it earns is undecided.
 
 ## 7. Dinner and voting
-1. Everyone is moved to their seat. Seats are set at the start of the game and never change.
+1. Everyone is moved to their seat. Seats are assigned at random at the start of the game and never change.
 2. Most information abilities give their results at Daybreak, right before Dinner. The Host and Sommelier get theirs during Dinner.
 3. Each living NPC announces its role and results.
 4. Everyone eats and discusses. Before voting ends, each human also gives their trust to one NPC.
@@ -207,7 +209,7 @@ Each class has one loud method and one quiet method. See [Death and ghosts](#9-d
 | --- | --- |
 | **Knife** | Kills in one hit. The knife is shown, and it makes a sound that nearby characters can hear. Holding right click allows the butcher to throw the knife like a boomerang (phase 3 only) |
 | **Poison Tap** | Delivered through a tap, so the victim doesn't have to tap back. The victim dies 20–30 seconds later, or 10 seconds before Night ends, whichever comes first. The victim isn't told they're poisoned until they die, and nothing about the tap looks or sounds different. |
-| **Death Aura** | A random character within 5 blocks dies. |
+| **Death Aura** | A random character within 5 blocks dies. If nobody is in range, it fails, the Witch is told, and the round's kill isn't used up. |
 | **Curse** | The Witch taps someone, who carries the curse without knowing. The next character they complete a handshake with dies. If they shake no one, it fades at the end of Night **(default)**. It uses the round's kill once placed **(default)**. |
 
 ### Mimic
@@ -309,6 +311,7 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 
 ## 17. Technical notes
 - **Handshakes:** detect real punches with advancements, and use Resistance and knockback resistance so they do nothing. Interaction entities can't be used this way, because commands can't make anything ride a player. See [DESIGN.md](DESIGN.md#handshakes) for how this works now.
+- **Activating abilities:** see [below](#activating-abilities).
 - **NPCs:** mannequins that move along a waypoint graph with simple hard-coded behavior.
 - **NPC movement:** place waypoints in each room, plus doorway points linking rooms.
 - **NPC skins:** the mannequin `profile` can point to a resource pack texture. Bedrock players through Geyser probably won't see those; skins hosted on Mojang's servers are more likely to work.
@@ -316,6 +319,102 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 - **Chest tasks:** check where items end up, not clicks, because tapping an item on Bedrock touch controls may only select it. Datapacks can't stop a chest from being closed.
 - **Dialog tasks and choice screens:** Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone.
 - **Test early on Bedrock:** punch detection, Mimic, and particles shown to specific players.
+
+### Activating abilities
+Players need to choose and use abilities without anyone else noticing. None of this is built yet, except a test of [hidden items](#option-hidden-items).
+
+**Decided**
+- The first test uses [slot detection](#option-slot-detection-first-test).
+- Players only see slots for abilities they have. Every other slot does nothing, so players have a safe place to rest.
+- We don't need to protect against players looking at each other's screens.
+- A tap ability arms after about half a second on its slot, and disarms when you leave the slot.
+- Tapping someone back while armed uses the ability too, so a killer can poison someone who started the handshake.
+- The game needs a way to detect using an ability that has no tap, such as Mimic or Death Aura. With slot detection, staying on its slot for about 1 second counts as using it. Switching away first cancels it.
+- The knife is a real item in slot 1. It's visible and can kill as soon as you select it. Empty slots and ability slots go to the right of it, so nobody has to scroll past the knife to use an ability.
+
+**Options compared**
+| Option | What others see | Bedrock | Main cost |
+| --- | --- | --- | --- |
+| **Slot detection** (first test) | An empty hand | Needs nothing extra for plain text | Less satisfying than clicking an item |
+| **Hidden items** | Nothing on Java, but the arm may sit differently | Needs a pack, mappings, and held models that may not work | The most work |
+| **Mix of both** | Same as hidden items | Same as hidden items | Everyone needs hidden items, not just killers |
+| **Same visible item in every slot** | The same item in every hand | Works without a pack | Slots can only be told apart by name |
+
+The knife is a real, visible item in every option.
+
+#### Option: slot detection (first test)
+Each ability belongs to a hotbar slot, and the slots stay empty. The game reads the selected slot, from 0 to 8, without needing another datapack:
+
+```mcfunction
+execute store result score @s myst.slot run data get entity @s SelectedItemSlot
+```
+
+An empty hand can't detect a right click, so selecting the slot is what activates it. Anything here that isn't listed under Decided is a **(default)**:
+- **Layout:** slot 1 is the knife, or empty for everyone else. Slot 2 is always empty, as a safe place to rest. Abilities start at slot 3.
+- **Tap abilities** (Poison Tap, Curse, Slayer): select the slot, then punch.
+  - A knife hit never counts as a tap. If the round's kill is used or on cooldown, it does nothing.
+  - The half-second wait means scrolling past the slot does nothing.
+  - Punching before it's armed is an ordinary tap.
+- **Other abilities** (Mimic, Death Aura): a countdown shows while you stay on the slot. After using one, or if it fails, you have to leave the slot and come back to try again.
+  - During a cooldown, such as the first 10 seconds of Night, the countdown waits until the cooldown ends.
+- **One "used" event:** whatever detects the use runs the same function for the ability. Abilities don't need to know how they were triggered, so we could switch to right-clicking items without rewriting them.
+- **After an ability is used up**, its slot shows "used" and does nothing for the rest of the round.
+- **Feedback** is private: the slot display changes, and a sound only that player hears plays when an ability is ready.
+- **Leave and come back:** if you're already on an ability's slot when Night starts or when you reconnect, it stays off until you switch away and back. The display says "switch slots to use". No command can move a player to a safe slot, and new players start on slot 1, so this stops abilities going off without a choice.
+  - This includes the knife, which stays hidden until the Butcher has switched away once.
+- **Outside Night**, ability slots are off and the knife is gone.
+
+Other timings we considered for tap abilities:
+- **Arm instantly:** faster, but a punch while scrolling past counts.
+- **Stay armed after leaving the slot:** you can arm early and relax, but it's easy to forget and poison someone by accident.
+
+Other ways to trigger abilities:
+- **Select, then sneak:** more deliberate, but everyone can see you crouch.
+- **Right-click an item:** feels the most natural, but needs hidden items.
+
+**What we're testing:** whether it feels good without an item to click, and how often abilities go off by accident. The wait may hurt Death Aura most, because victims can walk out of range.
+
+#### Showing the slots
+The actionbar shows what each slot does, and only that player sees it. Start with plain text, then try icons. **(default)**
+
+- **Text:** `1 Knife · 2 Hands · [3 Poison Tap] · 4 Mimic`. Needs no resource pack.
+- **Icons:** a row of pictures, one per slot, with the selected one highlighted. Each ability needs normal, selected, armed, and used versions.
+
+| | Java | Bedrock |
+| --- | --- | --- |
+| **Files** | `assets/minecraft/font/default.json` and textures | `font/glyph_E2.png` in a Bedrock pack, a 16×16 grid |
+| **Position** | Exact. Icons can be moved down to cover the real hotbar. | Only small nudges, so the row probably has to sit above the hotbar |
+
+- Both packs should draw the same icon for the same character, such as `U+E200`, so one command works for everyone. Use the default font, because Geyser probably drops custom ones.
+- Put the row above the hotbar on both versions, so they look the same.
+- A player without the pack sees wrong or blank symbols, but nothing leaks to others.
+- The [Bedrock Wiki](https://wiki.bedrock.dev/text/custom-emojis) says glyphs aren't officially supported, but are widely used. Sheets E2 to F8 are free. We haven't confirmed that they show in the actionbar.
+- The actionbar fades, so it has to be resent. It also holds one message at a time, so the [handshake messages](DESIGN.md#handshakes) share the line with the slots. **(default)**
+
+#### Option: hidden items
+Items show an icon in the hotbar but nothing in the hand. To try it on Java, run `/function myst:test/hidden_hotbar` on the `hidden-hotbar-test` branch. The function loads, but nobody has checked how it looks in game.
+
+- **How it works:** the item's model uses `display_context` to pick an icon for the hotbar and `minecraft:empty` for the hand.
+- **Same base item:** every hidden item is paper underneath. If something fails on Bedrock, others see identical paper instead of a secret.
+- **Fillers:** holding an invisible item may raise the arm slightly. If it does, every slot needs a filler item, and NPCs need to hold one too.
+- **Dropping:** dropped items show their icon, so dropping has to be blocked.
+- **Activation:** right-clicking an item. We'd have to check that others see no animation.
+
+**On Bedrock,** Geyser doesn't convert Java resource packs. It needs:
+1. A Bedrock pack with the icons, in Geyser's `packs` folder.
+2. [Mappings](https://geysermc.org/wiki/geyser/custom-items) from each Java model to a Bedrock item, in its `custom_mappings` folder.
+3. An [attachable](https://wiki.bedrock.dev/items/attachables) for each item, with an empty model, to hide it in the hand. We found nothing confirming that an empty one works.
+
+- Without mappings, Bedrock players see identical paper with different names. That's safe, but ugly.
+- **Don't use [Rainbow](https://geysermc.org/wiki/other/rainbow)'s output as is.** It makes the pack and mappings automatically, but keeps only the hotbar icon, so Bedrock players would probably see the real item in people's hands.
+
+#### Option: mix of both
+Use slots for tap abilities, and right-click a hidden item for Mimic and Death Aura. This may feel the best, because those abilities go off right away. Everyone needs hidden items for it, or the arm difference could show who has one of those abilities. Slot detection carries over, so we can add this later.
+
+#### Geyser version
+As of December 2026, Geyser acts as a Java 26.4.1 client, but the game runs on 26.3. This affects every option.
+- **Paper or Spigot:** add ViaVersion to the server.
+- **Fabric or NeoForge:** Geyser's mod only supports the latest Java version, so use ViaProxy or update to 26.4.1.
 
 ## 18. Development phases
 Part 1 describes the full game. Each phase below is a complete, playable game that adds to the last one. Test on a phone through Geyser in every phase.
@@ -426,8 +525,7 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 
 **Included**
 - NPC killers
-- Tasks
-- Clues from the mansion
+- Tasks (on hold)
 - Candidate roles
 - Custom NPC skins and other polish
 
@@ -446,18 +544,15 @@ An admin picks a preset when starting a game. Each one adds to the last.
 | **Roles (default)** | Innocent, Cleric, Slayer | + Recluse, Housekeeper, Host | + Doctor, Heir, Sommelier |
 | **Corruption** | None | Drunk | Drunk |
 | **NPC votes** | None | Befriending | Befriending |
-| **Other** | Tasks | + Coins, mansion clues | – |
+| **Other** | Tasks | + Coins | – |
 
 - In Beginner, ghosts can talk but can't vote, because their votes come from befriending.
 - **When to move up:** try Intermediate once players stop asking what their role does. Try Expert once they lie about their roles confidently.
 
 # Open questions
-None of these block the MVP.
+None of these matter yet.
 
-- Are seats assigned at random or picked by players?
-- How often should a killer be an NPC?
-- Which mansion clues get built?
-- What do tasks earn, once they're added?
+- What do tasks earn, if they're added?
 - What happens when an Heir gains the Slayer as an NPC, or the Host after the first Dinner?
 - Should an NPC Heir's name tag update? If a banished NPC showed a role like Cleric and the Heir then becomes Innocent, that proves the NPC was a killer.
 - Can a Curse or Death Aura kill the other killer?
@@ -471,8 +566,8 @@ Not part of the current game. Kept for reference only: **don't implement or sugg
 - **Sleep** mechanics.
 - **Permanent Drunk:** one person started drunk, and their information was wrong for the whole game.
 
-## 12. Clues from the mansion (Proposed but not within scope)
-Still being designed, and not in the first version:
+## 12. Clues from the mansion
+None of these are being built. The ideas were:
 - A map device, such as room occupancy counts or a snapshot at each death
 - Physical traces, such as particles trailing players from certain rooms
 - Player-built redstone surveillance
