@@ -6,5 +6,8 @@ execute as @e[type=minecraft:mannequin,tag=myst.npc,tag=!myst.character] run fun
 # Dying removes the effect, so keep checking for it.
 execute as @e[tag=myst.character] unless predicate myst:punch_proof run function myst:character/punch_proof
 
+# Only does anything during the outfit test.
+execute as @e[tag=myst.dressed] at @s run function myst:test/outfit/move_name
+
 execute store result score .now myst run time query gametime
 execute as @e[tag=myst.npc] if score @s myst.reply_at <= .now myst at @s run function myst:npc/reply
