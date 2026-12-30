@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1 and 2 work in game. Tests 3 and 5 are ready to play. Tests 4 and 6 aren't written yet, so their pass and fail lists are drafts.
+**Status:** tests 1 and 2 work in game. Tests 3, 4 and 5 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.
@@ -88,25 +88,44 @@ Used abilities come back after 5 seconds.
 
 **If it fails:** use identical items in every slot.
 
-## 4. Menus (not written)
+## 4. Menus
+**Set up**
+1. Spawn at least 4 NPCs, so there are names left after three picks. The Spawn NPC egg from [test 5](#5-npc-walking) is quickest.
+2. `/function myst:test/menu/start` opens a menu for every player. Each player picks three characters, one menu at a time.
+
+**Clean up:** `/function myst:test/menu/stop`
+
+Try everything on Java and the phone.
 
 | Do this | Pass | Fail |
 | --- | --- | --- |
-| Open a menu of player and NPC names | Every name is right | Names are missing, wrong or unreadable |
-| Pick a name | The game records that character | It records nothing, or someone else |
-| Make three picks in a row | Each menu opens, without names already picked | One doesn't open, or a name repeats |
-| Close the menu without picking | You can open it again | You're stuck without a choice |
+| Read the menu | Every other player and NPC is listed by name, plus Skip | Names are missing, wrong or unreadable |
+| Pick a name | Chat shows that name as your pick | It shows nothing, or someone else |
+| Make three picks | Each menu opens by itself, without names already picked | One doesn't open, or a name repeats |
+| Close the menu without picking, then click the message in chat | The menu opens again | You're stuck without a choice |
+| Choose Skip | Chat says you finished | The menu opens again |
+| Have two players pick at the same time | Each gets their own picks | Picks get mixed up |
 | Use it as a player without admin permissions | Works the same | A permission error or warning |
+
+If the phone can't click the chat message, type `/trigger myst.menu`.
 
 **If it fails:** use clickable names in chat, or a chest menu.
 
 ## 5. NPC walking
 **Set up**
-1. Stand where the path should start and run `/function myst:test/walk/waypoint`.
-2. Walk to the next spot and run it again. Each waypoint connects to the one before it. NPCs walk in straight lines, so put one at each corner, on both sides of a doorway, and at the top and bottom of stairs.
-3. To add a branch, stand by an earlier waypoint, run `/function myst:test/walk/select`, then keep placing.
-4. Spawn NPCs with `/function myst:npc/spawn {name:"Butler"}`.
-5. `/function myst:test/walk/start` moves every NPC to its nearest waypoint and starts it walking. Run it again after adding NPCs.
+1. In creative mode, run `/function myst:test/walk/eggs`. It replaces slots 1 to 4 with these spawn eggs:
+
+| Slot | Egg | What it does |
+| --- | --- | --- |
+| 1 | Place waypoint | Adds a waypoint, connected to the selected one, then selects it |
+| 2 | Select waypoint | Selects the nearest waypoint within 3 blocks, so the next one branches from it |
+| 3 | Spawn NPC | Spawns a named NPC. If there are waypoints, it moves to the nearest and starts walking. |
+| 4 | Delete waypoint or NPC | Deletes the nearest one within 3 blocks. Waypoints around a deleted one are joined up. |
+
+2. Click along a path with the first egg. NPCs walk in straight lines, so put a waypoint at each corner, on both sides of a doorway, and at the top and bottom of stairs.
+3. Spawn some NPCs with the third egg.
+
+To start NPCs that were there before, run `/function myst:test/walk/start`.
 
 **Clean up:** `/function myst:test/walk/stop` makes NPCs stand still. `/function myst:test/walk/clear` also deletes the waypoints.
 

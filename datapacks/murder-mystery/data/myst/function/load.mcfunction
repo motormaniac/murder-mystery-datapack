@@ -34,6 +34,16 @@ scoreboard objectives add myst.walk_from dummy
 scoreboard objectives add myst.walk_hops dummy
 scoreboard objectives add myst.walk_next dummy
 
+# Menu test
+## A menu answer: a character's ID, or -1 to skip. Triggers can be used without admin permissions.
+scoreboard objectives add myst.pick trigger
+## Used to open a closed menu again.
+scoreboard objectives add myst.menu trigger
+## How many names a player has picked so far.
+scoreboard objectives add myst.picks dummy
+## 1 if a player has picked a character. Held by fake players named ".{player id}_{character id}".
+scoreboard objectives add myst.picked dummy
+
 # Settings
 ## How long a player has to reciprocate a handshake (in ticks)
 scoreboard players set .handshake_window myst.global 60
@@ -61,3 +71,7 @@ scoreboard players set .npc_wait_min myst.global 40
 scoreboard players set .npc_wait_max myst.global 120
 ## The most waypoints an NPC visits in one trip. Must be at least 2.
 scoreboard players set .npc_max_hops myst.global 2
+## How close a click must be to select or delete something with the walking test's spawn eggs (in blocks)
+scoreboard players set .egg_reach myst.global 3
+## How many names each player picks in the menu test
+scoreboard players set .test_picks myst.global 3

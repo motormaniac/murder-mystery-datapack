@@ -133,7 +133,7 @@ These could change the plan, so each gets a small separate test before the real 
 | 1 | **Taps** | Java, Bedrock and NPCs can all tap and be tapped, and every punch counts once | Yes |
 | 1 | **Outfits** | Invisible characters in colored armor, floating names, and a sleeping body | Yes |
 | 2 | **Slots** | Arming, the actionbar text, and telling a knife hit from a tap | Yes |
-| 2 | **Menus** | A menu lists changing names and returns the right one | |
+| 2 | **Menus** | A menu lists changing names and returns the right one | Yes |
 | 3 | **NPC walking** | Waypoints, a doorway, stairs, and whether it looks right | Yes |
 | 3 | **NPC behavior** | Finding targets, shaking hands, and 10 NPCs at once. Mostly tested in GameTest. | |
 
