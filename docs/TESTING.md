@@ -70,7 +70,7 @@ Check everything on both Java and the phone.
 | 1 | Knife. Appears once you leave slot 1. It only shows a message and makes a sound, and doesn't kill yet. |
 | 2 | Nothing |
 | 3 | Poison Tap. Arms after half a second, then your next tap uses it. |
-| 4 | Mimic. Used after staying for 1 second. It only shows a message. |
+| 4 | Mimic. Used after staying for 1.5 seconds. It only shows a message. |
 
 Used abilities come back after 5 seconds.
 
@@ -79,7 +79,7 @@ Used abilities come back after 5 seconds.
 | Stay on slot 3 until it says READY, then punch someone | Chat says "Poison Tap used on" | An ordinary tap |
 | Scroll across slot 3 while punching | An ordinary tap | Poison Tap is used |
 | Get tapped, then tap back while READY | A handshake, and Poison Tap is used | Only one happens |
-| Stay on slot 4 for 1 second. Then try leaving early. | Used the first time, cancelled the second | It goes off early, or not at all |
+| Stay on slot 4 for 1.5 seconds. Then try leaving early. | Used the first time, cancelled the second | It goes off early, or not at all |
 | Hit someone with the knife | "You stabbed", a sound, and no tap | It counts as a tap, or nothing happens |
 | Hit someone with the knife right after another player punches them | Note what happens. The damage cooldown will probably block it. | |
 | Read the slot text while moving | Easy to read, and doesn't flicker | Cut off or flickering |

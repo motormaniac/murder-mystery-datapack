@@ -51,7 +51,7 @@ scoreboard players set .message_time myst.global 30
 ## How long a player stays on a slot before a tap ability arms (in ticks)
 scoreboard players set .arm_time myst.global 10
 ## How long a player stays on a slot to use an ability that has no tap (in ticks)
-scoreboard players set .hold_time myst.global 20
+scoreboard players set .hold_time myst.global 30
 ## How long before a used ability comes back in the slot test (in ticks)
 scoreboard players set .test_ability_reset myst.global 100
 ## How fast NPCs walk (in hundredths of a block per tick). Players walk at about 22.

@@ -370,7 +370,7 @@ Players need to choose and use abilities without anyone else noticing. None of t
 - We don't need to protect against players looking at each other's screens.
 - A tap ability arms after about half a second on its slot, and disarms when you leave the slot.
 - Tapping someone back while armed uses the ability too, so a killer can poison someone who started the handshake.
-- The game needs a way to detect using an ability that has no tap, such as Mimic or Death Aura. With slot detection, staying on its slot for about 1 second counts as using it. Switching away first cancels it.
+- The game needs a way to detect using an ability that has no tap, such as Mimic or Death Aura. With slot detection, staying on its slot for 1.5 seconds counts as using it. Switching away first cancels it.
 - The knife is a real item in slot 1. It's visible and can kill as soon as you select it. Empty slots and ability slots go to the right of it, so nobody has to scroll past the knife to use an ability.
 
 **Options compared**
