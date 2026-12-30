@@ -16,6 +16,11 @@ execute store result score .count myst if items block ~ ~ ~ container.* *
 execute if score .count myst matches 27 run say full
 ```
 
+### Constants
+Put every tunable number, such as a cooldown, distance, delay or threshold, in `myst.global` as `#{name}`. Set it in `load` with a comment giving its meaning and unit, and never write it inside another function. If a command can't read a score, pass the number in with a macro.
+
+Numbers fixed by Minecraft, such as `HurtTime:10s`, can stay where they're used.
+
 ### Function headers
 Start every `.mcfunction` file with a comment explaining, at a high level, what entity or thing calls it and where. Don't name the file it's called from.
 

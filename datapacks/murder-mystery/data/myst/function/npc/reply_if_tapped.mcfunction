@@ -6,4 +6,6 @@ $execute unless score .$(tapper)_$(npc) myst.tap_expires >= .now myst run return
 tag @s add myst.tapped
 tag @e[tag=myst.replier] add myst.tapper
 execute as @e[tag=myst.replier] run swing @s mainhand
+# Flash red and play the hurt sound, like a real punch. Punch protection cancels the damage itself.
+damage @s 1 minecraft:player_attack by @e[tag=myst.replier,limit=1]
 function myst:handshake/tap

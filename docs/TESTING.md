@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1 and 2 are ready, but haven't been played. Tests 3 to 6 aren't written yet, so their pass and fail lists are drafts.
+**Status:** tests 1 and 2 are ready. In test 2, colored armor works in game, and the rest hasn't been reported yet. Tests 3 to 6 aren't written yet, so their pass and fail lists are drafts.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.
@@ -13,7 +13,7 @@ You need admin permissions and two players, ideally one on Java and one on a pho
 3. In the world, run `/reload`. For a second player, open the world to LAN.
 
 **With a phone**
-1. Set up the server using the [README](../README.md#server-setup), with `repositoryInfo.branch` set to `dev`.
+1. Set up the server using the [README](../README.md#server-setup), with `repositoryInfo.branch` set to `main`.
 2. Set up Geyser so it can [connect to 26.3](GAME.md#geyser-version).
 3. Run `/git-pack-manager trigger-update`, then join from both devices.
 
@@ -28,9 +28,10 @@ You need admin permissions and two players, ideally one on Java and one on a pho
 
 | Do this | Pass | Fail |
 | --- | --- | --- |
-| Punch the other player 10 times, from Java and from the phone | Their count goes up by exactly 10 each time | Any missed or extra count |
+| Punch the other player 10 times, about a second apart, from Java and from the phone | Their count goes up by exactly 10 each time | Any missed or extra count |
 | Punch the NPC once | Its count goes up by 1. It taps back within about a second, so yours goes up by 1 too. | No count, or no tap back |
-| Both punch the NPC at the same moment | Its count goes up by 2 | It goes up by 1 |
+| Watch yourself when the NPC taps back | You flash red and hear a hit, once, like a real punch | No flash or sound, or you lose health or get pushed |
+| Punch the same target twice, very quickly | Only the first punch counts, because of the normal damage cooldown | Both count |
 | Wait 10 seconds, then tap each other within 3 seconds | Both see "You shook hands with" | Only one or neither sees it |
 | Start a tap right after a handshake | "You can't start another handshake yet" | A new tap starts |
 | Watch health and position during all of this | No damage and no knockback | Any damage or push |

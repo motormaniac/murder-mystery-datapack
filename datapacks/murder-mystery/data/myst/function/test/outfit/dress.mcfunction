@@ -32,7 +32,7 @@ execute if score @s myst.color matches 11 run function myst:test/outfit/wear {co
 
 # The game may hide an invisible character's own name, so test a floating one that follows them.
 tag @s add myst.naming
-summon minecraft:text_display ~ ~2.1 ~ {Tags:["myst.name_tag","myst.new"],billboard:"center",teleport_duration:2,text:{selector:"@e[tag=myst.naming]"}}
+summon minecraft:text_display ~ ~ ~ {Tags:["myst.name_tag","myst.new"],billboard:"center",teleport_duration:2,text:{selector:"@e[tag=myst.naming]"}}
 scoreboard players operation @e[type=minecraft:text_display,tag=myst.new] myst.id = @s myst.id
 tag @e[type=minecraft:text_display,tag=myst.new] remove myst.new
 tag @s remove myst.naming

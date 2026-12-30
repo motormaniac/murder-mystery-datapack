@@ -54,7 +54,7 @@ To make any character tap another from code, tag them `myst.tapper` and `myst.ta
 
 ### How NPCs tap back
 1. When an NPC is tapped, `on_tapped` runs `npc/queue_reply`, which picks a time 8 to 20 ticks later and saves it in `myst.reply_at`.
-2. At that time, `npc/reply` checks every character within 4 blocks. The NPC swings its arm and taps each one whose tap on it is still live.
+2. At that time, `npc/reply` checks every character within 4 blocks. The NPC swings its arm and taps each one whose tap on it is still live. It also uses `/damage` on them, so they flash and hear a hit like with a real punch.
 
 The NPC has one timer, not one per character. If a second character taps it while it's waiting, it taps both back at the same time. If someone has walked away, their tap just expires.
 
@@ -68,17 +68,19 @@ NPCs never start a tap themselves yet.
 | `myst.reply_at` | NPCs that are waiting to tap back | Game time when they will |
 
 ### Settings
-| Setting | Where | Value |
+All are in `myst.global` and set in `load`. To try another value until the next `/reload`, run `/scoreboard players set #npc_reach myst.global 5`.
+
+| Setting | Name | Value |
 | --- | --- | --- |
-| Time to tap back | `#handshake_window myst.global`, in `load` | 60 ticks |
-| Cooldown | `#handshake_cooldown myst.global`, in `load` | 200 ticks |
-| NPC delay | `npc/queue_reply` | 8 to 20 ticks |
-| NPC reach | `npc/reply` | 4 blocks |
+| Time to tap back | `#handshake_window` | 60 ticks |
+| Cooldown | `#handshake_cooldown` | 200 ticks |
+| NPC delay | `#npc_reply_min`, `#npc_reply_max` | 8 to 20 ticks |
+| NPC reach | `#npc_reach` | 4 blocks |
 
 ### Decisions
-- **Advancements instead of checking `HurtTime` every tick.** An advancement runs once per punch, so if two people punch you in the same tick, both count.
+- **Advancements instead of checking `HurtTime` every tick.** An advancement runs once per punch that lands, as the player who punched.
 - **The advancement runs as the puncher, not the person who was hit.** Only players can have advancements, so an NPC can't detect being hit. The puncher is always a player, so this works for every character.
-- **Player attacks skip the damage cooldown.** The game normally ignores hits for half a second after you're hurt, which would lose taps. `player_attack` is in the `bypasses_cooldown` damage tag to prevent this. It affects all player melee attacks, so remember it when adding weapons.
+- **The normal damage cooldown stays.** After a character is hit, the game ignores more punches on them for half a second, so those taps don't count. We used to skip this for player attacks, but punching felt wrong. An NPC tapping back counts as a hit too, but its own tap always counts, because it doesn't rely on the punch landing.
 - **Timers store when they end instead of counting down.** They only matter when someone taps, so nothing has to update them every tick. NPC replies are the exception, because they happen without a punch.
 - **Taps are stored per pair, and cooldowns per character.** A tap has to remember who tapped whom, or a punch from a third person would look like a tap back. It also lets one character have several open taps.
 - **No interaction entities.** Commands can't make them ride players.

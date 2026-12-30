@@ -10,6 +10,7 @@ Status: a proposal. Nothing here is built except taps, handshakes, and NPCs that
 - **Separate choosing from doing.** A player's slot or menu and an NPC's logic both end by calling the same function, such as `kill/poison`.
 - **Store end times instead of countdowns**, as handshakes already do.
 - **Store round numbers instead of resetting.** "Shook hands this round" means the pair's saved round equals the current round.
+- **No tunable numbers inside functions.** Every length, distance and threshold in this plan becomes a `#name` constant in `myst.global`, set in `load`.
 
 ## Folders
 All under `data/myst/function/`.
