@@ -10,6 +10,6 @@ $execute if score .$(tapped)_$(tapper) myst.tap_expires >= .now myst run return 
 execute if score @e[tag=myst.tapper,limit=1] myst.shake_ready > .now myst run return run function myst:handshake/on_cooldown
 
 $scoreboard players operation .$(tapper)_$(tapped) myst.tap_expires = .now myst
-$scoreboard players operation .$(tapper)_$(tapped) myst.tap_expires += #handshake_window myst.global
+$scoreboard players operation .$(tapper)_$(tapped) myst.tap_expires += .handshake_window myst.global
 title @a[tag=myst.tapper] actionbar ["You tapped ",{selector:"@e[tag=myst.tapped]"}]
 execute as @e[tag=myst.tapped] run function myst:character/on_tapped

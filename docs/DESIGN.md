@@ -68,14 +68,14 @@ NPCs never start a tap themselves yet.
 | `myst.reply_at` | NPCs that are waiting to tap back | Game time when they will |
 
 ### Settings
-All are in `myst.global` and set in `load`. To try another value until the next `/reload`, run `/scoreboard players set #npc_reach myst.global 5`.
+All are in `myst.global` and set in `load`. To see them all, run `/scoreboard objectives setdisplay sidebar myst.global`. To try another value until the next `/reload`, run `/scoreboard players set .npc_reach myst.global 5`.
 
 | Setting | Name | Value |
 | --- | --- | --- |
-| Time to tap back | `#handshake_window` | 60 ticks |
-| Cooldown | `#handshake_cooldown` | 200 ticks |
-| NPC delay | `#npc_reply_min`, `#npc_reply_max` | 8 to 20 ticks |
-| NPC reach | `#npc_reach` | 4 blocks |
+| Time to tap back | `.handshake_window` | 60 ticks |
+| Cooldown | `.handshake_cooldown` | 200 ticks |
+| NPC delay | `.npc_reply_min`, `.npc_reply_max` | 8 to 20 ticks |
+| NPC reach | `.npc_reach` | 4 blocks |
 
 ### Decisions
 - **Advancements instead of checking `HurtTime` every tick.** An advancement runs once per punch that lands, as the player who punched.

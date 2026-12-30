@@ -5,12 +5,12 @@ How to build [Phase 1](../GAME.md#phase-1-mvp). GAME.md owns the rules, and this
 Status: a proposal. Nothing here is built except taps, handshakes, and NPCs that tap back. Choices still to make are under [Open decisions](#open-decisions). Commands nobody has tried are under [Test first](#test-first).
 
 ## Main ideas
-- **One state at a time.** `#state myst.global` holds the current game state. Each state has an `enter` and a `tick` function, and only the current one ticks.
+- **One state at a time.** `.state myst.global` holds the current game state. Each state has an `enter` and a `tick` function, and only the current one ticks.
 - **Write rules for characters, not players.** Roles, kills, handshakes and votes work the same on NPCs. This also lets NPCs stand in for players in GameTest.
 - **Separate choosing from doing.** A player's slot or menu and an NPC's logic both end by calling the same function, such as `kill/poison`.
 - **Store end times instead of countdowns**, as handshakes already do.
 - **Store round numbers instead of resetting.** "Shook hands this round" means the pair's saved round equals the current round.
-- **No tunable numbers inside functions.** Every length, distance and threshold in this plan becomes a `#name` constant in `myst.global`, set in `load`.
+- **No tunable numbers inside functions.** Every length, distance and threshold in this plan becomes a `.name` constant in `myst.global`, set in `load`.
 
 ## Folders
 All under `data/myst/function/`.
@@ -46,7 +46,7 @@ All under `data/myst/function/`.
 
 **Tags:** `myst.playing`, `myst.alive`, `myst.ghost`, `myst.killer`, `myst.drunk`, `myst.body`.
 
-`#good_alive` and `#evil_alive` in `myst.global` change on each death and banishment. The win check reads these instead of counting entities, so a disconnect can't end the game.
+`.good_alive` and `.evil_alive` in `myst.global` change on each death and banishment. The win check reads these instead of counting entities, so a disconnect can't end the game.
 
 ## How each part works
 

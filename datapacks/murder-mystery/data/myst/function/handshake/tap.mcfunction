@@ -4,7 +4,7 @@ execute store result storage myst:handshake pair.tapped int 1 run scoreboard pla
 function myst:handshake/resolve with storage myst:handshake pair
 
 # Count taps during the tap test.
-execute if score #test_taps myst.global matches 1 run scoreboard players add @e[tag=myst.tapped] myst.test_taps 1
+execute if score .test_taps myst.global matches 1 run scoreboard players add @e[tag=myst.tapped] myst.test_taps 1
 
 tag @e remove myst.tapper
 tag @e remove myst.tapped

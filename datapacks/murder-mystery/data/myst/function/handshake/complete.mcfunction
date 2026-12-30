@@ -4,7 +4,7 @@ $scoreboard players reset .$(tapper)_$(tapped) myst.tap_expires
 $scoreboard players reset .$(tapped)_$(tapper) myst.tap_expires
 
 execute store result score .ready myst run time query gametime
-scoreboard players operation .ready myst += #handshake_cooldown myst.global
+scoreboard players operation .ready myst += .handshake_cooldown myst.global
 scoreboard players operation @e[tag=myst.tapper] myst.shake_ready = .ready myst
 scoreboard players operation @e[tag=myst.tapped] myst.shake_ready = .ready myst
 
