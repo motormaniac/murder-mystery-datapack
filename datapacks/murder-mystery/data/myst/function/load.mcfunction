@@ -8,6 +8,8 @@ scoreboard objectives add myst.id dummy
 scoreboard objectives add myst.shake_ready dummy
 # Game time when a tap expires. Held by fake players named ".{tapper id}_{tapped id}".
 scoreboard objectives add myst.tap_expires dummy
+# Game time when an NPC will tap back everyone who tapped it. Only set while it's waiting to.
+scoreboard objectives add myst.reply_at dummy
 
 # Settings
 ## How long a player has to reciprocate a handshake (in ticks)

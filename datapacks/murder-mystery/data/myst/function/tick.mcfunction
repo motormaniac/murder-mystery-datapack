@@ -1,5 +1,10 @@
 # Called by the server every tick.
-execute as @a unless score @s myst.id matches 1.. run function myst:player/init
+# Turn new players and NPCs into characters
+execute as @a[tag=!myst.character] run function myst:character/init
+execute as @e[type=minecraft:mannequin,tag=myst.npc,tag=!myst.character] run function myst:character/init
 
 # Dying removes the effect, so keep checking for it.
-execute as @a unless predicate myst:punch_proof run function myst:player/punch_proof
+execute as @e[tag=myst.character] unless predicate myst:punch_proof run function myst:character/punch_proof
+
+execute store result score .now myst run time query gametime
+execute as @e[tag=myst.npc] if score @s myst.reply_at <= .now myst at @s run function myst:npc/reply
