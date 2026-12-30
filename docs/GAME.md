@@ -234,6 +234,12 @@ An NPC killer gets one kill per round, like any killer. It uses the first of its
 
 A player who controls an NPC killer has no say in its kills.
 
+**In Phase 1** there's no Mimic or Witch, so an NPC killer uses these rules instead:
+1. **Knife:** when exactly one other character is within 8 blocks, and that character isn't the other killer. **(default)**
+2. **Poison Tap:** otherwise, on a tap, with the same preference as above. **(default)**
+
+See [NPC behavior](#npc-behavior) for how it moves and finds targets.
+
 ## 11. Corruption: when information is wrong
 A corrupted character's ability doesn't work properly, and they aren't told.
 
@@ -319,6 +325,41 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 - **Chest tasks:** check where items end up, not clicks, because tapping an item on Bedrock touch controls may only select it. Datapacks can't stop a chest from being closed.
 - **Dialog tasks and choice screens:** Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone.
 - **Test early on Bedrock:** punch detection, Mimic, and particles shown to specific players.
+
+### How characters look
+Every player is invisible and wears a full set of leather armor in their own color. Colors tell characters apart, and nothing here needs a resource pack. Only a [test](TESTING.md#2-outfits) of it is built.
+
+- NPCs look the same way, so they blend in with players. **(default)**
+- **Mimic gets simpler:** the killer can swap their armor color for someone else's, instead of hiding inside a mannequin. **(proposed)**
+- **To check:** the game normally hides an invisible player's name tag, so the test adds a floating name that follows each character.
+- **To check on Bedrock:** whether armor shows on an invisible player, and whether the colors are right.
+
+### NPC behavior
+Not built yet, except returning taps. NPC logic stays simple, and is based on which characters are nearby and how many there are.
+
+**Moving**
+- An NPC picks a random waypoint within about 2 rooms, walks there, and waits a little before picking the next one.
+- Mannequins have no AI, so the datapack moves them a small step every tick. Check in game whether their legs animate.
+- Each waypoint lists its neighbors, so a trip is one or two hops and never needs a map-wide search. **(default)**
+- NPCs never leave the waypoint paths, so they can't walk through walls. To reach a character, they walk to a waypoint near them. **(default)**
+- An NPC that makes no progress for a few seconds goes back to its nearest waypoint. **(default)**
+
+**Sensing**
+- NPCs detect and count the characters within a set distance.
+- They can sense characters through walls, so the game doesn't need to know where rooms are.
+- Each NPC remembers who it shook hands with this round.
+
+**Acting**
+- **One state at a time:** walking, waiting, approaching, shaking hands, seated, or dead. **(default)**
+- **Handshakes:** NPCs return every tap. They also sometimes tap someone nearby whom they haven't shaken hands with this round. Without this, NPCs would never shake hands with each other, and an NPC Cleric would need three humans to tap it.
+- **Reporting:** an NPC near a body reports it after a short delay.
+- **Daybreak:** an NPC with Handshake choose picks random names from its own list.
+- **Dinner:** it announces its role and results, then votes with whoever it follows. If it follows nobody, it doesn't vote.
+
+**NPC killers**
+- They move and shake hands like any other NPC, and pick targets using the [NPC killer](#npc-killer) rules.
+- They follow the normal kill limit and the cooldown at the start of Night, and never target the other killer.
+- They show a bluff role, and announce a 50/50 result if that role gives one.
 
 ### Activating abilities
 Players need to choose and use abilities without anyone else noticing. None of this is built yet, except a test of [hidden items](#option-hidden-items).
@@ -431,17 +472,18 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 - **Do they create risk?** Does getting close enough to shake hands feel dangerous? Does Poison Tap make people wary of who taps them?
 - **Do they matter at dinner?** Do people bring up who shook hands with whom, and what it told them?
 - **Doubt:** does Drunk make people question information in a fun way, or stop trusting all of it?
+- **NPC killers:** is it fun and fair to be killed by an NPC that can't be questioned at dinner?
+- **Befriending:** is choosing who gets your trust each round an interesting decision, or a chore?
 
 **It worked if** players talk about handshakes at dinner without being prompted, and choose whose hand to shake for a reason. If not, fix handshakes before starting Phase 2, because most of it is built on them.
 
 **Also take notes on** phase lengths and how many rounds a game lasts, but don't tune them yet.
 
 **Expected to be weak**
-- **NPCs aren't real suspects.** The killers are always human, so banishing an NPC is pointless. A Cleric can also pick two NPCs and one human to learn almost exactly about that human.
+- **NPC killers are predictable**, because they follow simple rules.
+- **NPCs move and act like robots**, so they're easy to tell apart from people.
+- **Coins are a weak reason to explore**, because all they earn is trust.
 - **Drunk lands on the same few people**, because only the Cleric, Slayer, and Recluse have abilities.
-- **The killers target humans first**, because evil wins once every good human is dead and NPCs don't vote.
-- **Small games may end too fast.** With 4 players, two human killers can kill both good humans on the first Night.
-- **Ghosts get bored**, because they can only walk and talk.
 - **Innocents have little to do**, especially in Daybreak.
 - **The killers' tools are limited**, because both are Butchers and there's no Mimic.
 
@@ -450,7 +492,10 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 - Night, Daybreak, and Dinner
 - Two killers with the Knife and Poison Tap, the 10-second cooldown, and one kill per round each
 - Roles: one Cleric, one Slayer, one Recluse, and everyone else is Innocent
-  - The Cleric and Slayer are always human. The Recluse can be a human or an NPC, so someone told they're Innocent can't work out that they're the Recluse. **(default)**
+  - Any role except the Slayer can go to an NPC.
+- NPCs that [move, shake hands, report bodies](#npc-behavior), show public roles, announce results, and can be killers
+- Coins
+- Befriending, but only for votes. Ghosts vote through the NPCs that follow them.
 - Corruption (Drunk)
 - Bodies, reporting, cause of death, and the knife sound
 - Starting and resetting the game with admin commands
@@ -459,25 +504,24 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 
 | Full game | MVP substitute |
 | --- | --- |
-| NPCs walk around and act like players | NPCs stand still and move to a new spot each round. They tap back, and can be killed and banished. |
 | Each killer's class is random | Both killers are Butchers. **(default)** |
-| NPCs have any role except Slayer, report bodies, and can be killers | NPCs are always Innocent or the Recluse, so every name tag says Innocent. They never report, and have no results to announce. The killers are always human. |
-| Humans befriend NPCs to win their votes and control them | NPCs don't vote. Each living human has one vote. |
-| Ghosts vote through NPCs | Ghosts can walk around and talk, but can't vote. |
-| Evil wins when living good characters are no more than living killers | The same, and evil also wins if every good human is dead, because nobody would be left to vote. |
+| NPC killers use the knife only while mimicking | They use it when only one other character is nearby. **(default)** |
+| Humans befriend NPCs to win their votes and control them | Befriending only wins votes. Nobody can control an NPC. |
 | Daybreak ends early once everyone has chosen | It always lasts the full time, so it can't reveal who has an ability. |
 | Seats around the dinner table | Everyone is moved to a set seat, but can walk around. |
 
-**Left out:** the Witch (Death Aura and Curse), Mimic, other roles, befriending, coins, and tasks. Coins are out because they only earn trust, which needs befriending. **(default)**
+**Left out:** the Witch (Death Aura and Curse), Mimic, other roles, controlling NPCs, tasks, and resource packs for Java or Bedrock.
 
 **Build order**
 1. Tap and handshake detection, with the cooldown
 2. Phases, timers, and moving everyone to dinner
 3. Killers, knife, Poison Tap, bodies, reporting, and ghosts
 4. Voting, banishing, and winning
-5. Standing NPCs
-6. Cleric, Slayer, and Recluse
-7. Drunk
+5. NPC movement, handshakes, and reporting
+6. Cleric, Slayer, and Recluse, for players and NPCs
+7. NPC killers
+8. Coins, befriending, and NPC and ghost votes
+9. Drunk
 
 **Done when** 4–6 people, including one on a phone, can play a full game from start to finish without an admin fixing anything.
 
@@ -485,7 +529,6 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 **Goal:** find out whether doubt and strategy make the game deeper without making it confusing.
 
 **What we're testing**
-- **Befriending:** is choosing who gets your trust each round an interesting decision, or a chore?
 - **Controlling NPCs:** is it worth working toward, and do players trust what NPCs announce?
 - **Ghosts:** do they stay involved by winning NPC votes, without becoming too powerful?
 - **Killer choices:** do killers mix loud and quiet kills, or is one always best? Are the Butcher and Witch equally strong?
@@ -493,16 +536,12 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 - **Learning the game:** can a new player follow it after one game?
 
 **Expected to be weak**
-- **NPCs still aren't real suspects**, because NPC killers come in Phase 3.
-- **NPCs move and act like robots**, so they're easy to tell apart from people.
 - **Balance is rough.** Role strength, the number of NPCs, and cooldowns will all need tuning.
 - **Mimic may look laggy or wrong**, especially on phones.
 - **Coins are still a weak reason to explore**, until tasks arrive.
 
 **Included**
-- NPCs that walk around, report bodies, have public roles, and announce their results
-- Coins
-- Befriending, controlling NPCs, NPC votes, and ghosts voting through NPCs. This replaces the MVP rule where evil wins once every good human is dead.
+- Controlling NPCs
 - Random killer classes, adding the Witch with Death Aura and Curse
 - Mimic
 - Housekeeper, Doctor, Host, Sommelier, and Heir
@@ -511,20 +550,17 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 **Done when** every rule in Part 1 works except those listed in Phase 3.
 
 ### Phase 3: Expansion
-**Goal:** make NPCs true suspects and give the game variety, so it stays fun over many games.
+**Goal:** give the game variety, so it stays fun over many games.
 
 **What we're testing**
-- **NPC killers:** is it fun and fair to be killed by an NPC that can't be questioned at dinner?
 - **Tasks:** do they create real risk, and is their reward worth it?
 - **Replay value:** do games still feel different after five or more?
 
 **Expected to be weak**
-- **NPC killers are predictable**, because they follow simple rules.
 - **New roles need several rounds of balancing.**
 - **There may be too much going on at once.** Be ready to cut features that don't earn their place.
 
 **Included**
-- NPC killers
 - Tasks (on hold)
 - Candidate roles
 - Custom NPC skins and other polish

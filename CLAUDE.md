@@ -25,4 +25,5 @@ Start every `.mcfunction` file with a comment explaining, at a high level, what 
 
 ## Testing
 - Don't test entity interactions, such as players punching each other, on a server. The user tests these manually, so say what needs to be checked in game.
-- Running a local Java server is fine for testing scoreboard values and tag logic.
+- For automated tests, such as load errors, scoreboard values and tag logic, only use Minecraft's GameTest runner. Don't start a normal server unless the user asks.
+- Run it with Java 25: `java -DbundlerMainClass=net.minecraft.gametest.Main -jar server.jar --packs <folder of packs> --universe <temp folder> --tests <test id>`. Loading errors show up in its output, even if the tests pass.
