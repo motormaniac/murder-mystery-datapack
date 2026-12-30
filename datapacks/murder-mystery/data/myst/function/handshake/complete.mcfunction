@@ -8,6 +8,8 @@ scoreboard players operation .ready myst += .handshake_cooldown myst.global
 scoreboard players operation @e[tag=myst.tapper] myst.shake_ready = .ready myst
 scoreboard players operation @e[tag=myst.tapped] myst.shake_ready = .ready myst
 
+execute as @e[tag=myst.tapper] run function myst:character/on_tap
+
 tag @e[tag=myst.tapped] add myst.partner
 execute as @e[tag=myst.tapper] run function myst:character/on_handshake
 tag @e remove myst.partner

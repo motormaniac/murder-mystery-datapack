@@ -1,2 +1,2 @@
-# Called as an NPC that is choosing when to tap back. Takes the shortest and longest delay, in ticks.
+# Called as an NPC that needs a random delay or amount. Takes the lowest and highest value.
 $execute store result score .delay myst run random value $(min)..$(max)

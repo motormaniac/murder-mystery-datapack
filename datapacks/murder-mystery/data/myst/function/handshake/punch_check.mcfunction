@@ -5,4 +5,6 @@ execute on attacker if entity @s[tag=myst.tapper] run scoreboard players set .is
 execute if score .is_target myst matches 0 run return 0
 
 tag @s add myst.tapped
+# A knife hit is never a tap.
+execute as @a[tag=myst.tapper] if items entity @s weapon.mainhand *[custom_data~{myst:{knife:1b}}] at @s run return run function myst:test/slots/knife_hit
 function myst:handshake/tap

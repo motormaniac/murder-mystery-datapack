@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1 and 2 are ready. In test 2, colored armor works in game, and the rest hasn't been reported yet. Tests 3 to 6 aren't written yet, so their pass and fail lists are drafts.
+**Status:** tests 1 and 2 work in game. Tests 3 and 5 are ready to play. Tests 4 and 6 aren't written yet, so their pass and fail lists are drafts.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.
@@ -60,15 +60,31 @@ Check everything on both Java and the phone.
 
 **If it fails:** tell characters apart with skins or names instead. Mimic would then need its own design.
 
-## 3. Slots (not written)
+## 3. Slots
+**Set up:** `/function myst:test/slots/start`. It replaces whatever is in slots 1 to 4 for every player. Run it again if someone joins.
+
+**Clean up:** `/function myst:test/slots/stop`
+
+| Slot | What it does |
+| --- | --- |
+| 1 | Knife. Appears once you leave slot 1. It only shows a message and makes a sound, and doesn't kill yet. |
+| 2 | Nothing |
+| 3 | Poison Tap. Arms after half a second, then your next tap uses it. |
+| 4 | Mimic. Used after staying for 1 second. It only shows a message. |
+
+Used abilities come back after 5 seconds.
 
 | Do this | Pass | Fail |
 | --- | --- | --- |
-| Stay on an ability slot for half a second, then punch | The ability is used | An ordinary tap |
-| Scroll past the slot while punching | An ordinary tap | The ability is used |
-| Punch with the knife | A knife hit, and no tap | It counts as a tap, or does nothing |
-| Read the slot text while moving | Easy to read, and doesn't flicker | Cut off, flickering or hidden by other messages |
-| Watch the other player use an ability | You can't tell | Anything gives it away |
+| Stay on slot 3 until it says READY, then punch someone | Chat says "Poison Tap used on" | An ordinary tap |
+| Scroll across slot 3 while punching | An ordinary tap | Poison Tap is used |
+| Get tapped, then tap back while READY | A handshake, and Poison Tap is used | Only one happens |
+| Stay on slot 4 for 1 second. Then try leaving early. | Used the first time, cancelled the second | It goes off early, or not at all |
+| Hit someone with the knife | "You stabbed", a sound, and no tap | It counts as a tap, or nothing happens |
+| Hit someone with the knife right after another player punches them | Note what happens. The damage cooldown will probably block it. | |
+| Read the slot text while moving | Easy to read, and doesn't flicker | Cut off or flickering |
+| Watch the other player use slots 3 and 4 | You can't tell | Anything gives it away |
+| Look at the knife on Java and on the phone | It looks like a sword | It looks like a stick. Likely on the phone, because it's a stick underneath. |
 
 **If it fails:** use identical items in every slot.
 
@@ -84,13 +100,25 @@ Check everything on both Java and the phone.
 
 **If it fails:** use clickable names in chat, or a chest menu.
 
-## 5. NPC walking (not written)
+## 5. NPC walking
+**Set up**
+1. Stand where the path should start and run `/function myst:test/walk/waypoint`.
+2. Walk to the next spot and run it again. Each waypoint connects to the one before it. NPCs walk in straight lines, so put one at each corner, on both sides of a doorway, and at the top and bottom of stairs.
+3. To add a branch, stand by an earlier waypoint, run `/function myst:test/walk/select`, then keep placing.
+4. Spawn NPCs with `/function myst:npc/spawn {name:"Butler"}`.
+5. `/function myst:test/walk/start` moves every NPC to its nearest waypoint and starts it walking. Run it again after adding NPCs.
+
+**Clean up:** `/function myst:test/walk/stop` makes NPCs stand still. `/function myst:test/walk/clear` also deletes the waypoints.
 
 | Do this | Pass | Fail |
 | --- | --- | --- |
-| Watch an NPC walk between waypoints | Smooth, facing where it's going | It slides, stutters or faces the wrong way |
-| Send it through a doorway and up stairs | It gets through | It clips through blocks, floats or sinks |
+| Watch an NPC walk between waypoints, on Java and the phone | Smooth, with moving legs, facing where it's going | It slides, stutters or faces the wrong way |
+| Send it through a doorway and up stairs | It gets through and looks acceptable | It clips badly, floats or sinks |
+| Tap it while it's walking | It stops, taps back, then walks on | It doesn't react, or stays stopped |
+| Start the outfit test, then watch it walk | Armor and name follow it | The name lags far behind |
 | Leave it for 5 minutes | It's still walking its route | It's stuck or off its path |
+
+To change the speed, run `/scoreboard players set .npc_speed myst.global 20`. Players walk at about 22.
 
 **If it fails:** have an invisible mob do the walking, with the NPC following it.
 

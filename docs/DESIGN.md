@@ -18,6 +18,7 @@ A character is a player or an NPC. Game systems like handshakes only deal with c
 **Every character reacts to:**
 | Function | Runs as | Other character's tag |
 | --- | --- | --- |
+| `character/on_tap` | A character whose tap was allowed, including a tap back | `myst.tapped` |
 | `character/on_tapped` | A character who was just tapped | `myst.tapper` |
 | `character/on_handshake` | Each of the two characters who shook hands | `myst.partner` |
 

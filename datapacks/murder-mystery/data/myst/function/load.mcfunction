@@ -11,6 +11,29 @@ scoreboard objectives add myst.tap_expires dummy
 # Game time when an NPC will tap back everyone who tapped it. Only set while it's waiting to.
 scoreboard objectives add myst.reply_at dummy
 
+# Game time when a player's last actionbar message can be replaced by their slot display.
+scoreboard objectives add myst.message_until dummy
+
+# Slot test
+## Selected hotbar slot, from 0 to 8, and the game time when they moved to it.
+scoreboard objectives add myst.slot dummy
+scoreboard objectives add myst.slot_since dummy
+## Game time when each test ability can be used again.
+scoreboard objectives add myst.poison_ready dummy
+scoreboard objectives add myst.mimic_ready dummy
+
+# Walking test
+## A waypoint's number, and the number of the waypoint it was connected to when placed.
+scoreboard objectives add myst.waypoint dummy
+scoreboard objectives add myst.waypoint_parent dummy
+## The waypoint an NPC was last at, the one it's walking to, and the one it came from.
+scoreboard objectives add myst.walk_at dummy
+scoreboard objectives add myst.walk_to dummy
+scoreboard objectives add myst.walk_from dummy
+## How many more waypoints an NPC visits on this trip, and the game time when its next trip starts.
+scoreboard objectives add myst.walk_hops dummy
+scoreboard objectives add myst.walk_next dummy
+
 # Settings
 ## How long a player has to reciprocate a handshake (in ticks)
 scoreboard players set .handshake_window myst.global 60
@@ -23,3 +46,18 @@ scoreboard players set .npc_reply_max myst.global 20
 scoreboard players set .npc_reach myst.global 4
 ## How high names float above a character's feet in the outfit test (in tenths of a block)
 scoreboard players set .name_height myst.global 21
+## How long handshake messages stay up before the slot display comes back (in ticks)
+scoreboard players set .message_time myst.global 30
+## How long a player stays on a slot before a tap ability arms (in ticks)
+scoreboard players set .arm_time myst.global 10
+## How long a player stays on a slot to use an ability that has no tap (in ticks)
+scoreboard players set .hold_time myst.global 20
+## How long before a used ability comes back in the slot test (in ticks)
+scoreboard players set .test_ability_reset myst.global 100
+## How fast NPCs walk (in hundredths of a block per tick). Players walk at about 22.
+scoreboard players set .npc_speed myst.global 15
+## The shortest and longest an NPC waits between trips (in ticks). The longest must be higher.
+scoreboard players set .npc_wait_min myst.global 40
+scoreboard players set .npc_wait_max myst.global 120
+## The most waypoints an NPC visits in one trip. Must be at least 2.
+scoreboard players set .npc_max_hops myst.global 2
