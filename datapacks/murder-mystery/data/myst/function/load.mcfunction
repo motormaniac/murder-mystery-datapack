@@ -33,6 +33,9 @@ scoreboard objectives add myst.walk_from dummy
 ## How many more waypoints an NPC visits on this trip, and the game time when its next trip starts.
 scoreboard objectives add myst.walk_hops dummy
 scoreboard objectives add myst.walk_next dummy
+## The closest an NPC has been to the waypoint it's walking to, and the game time when it last got closer.
+scoreboard objectives add myst.walk_closest dummy
+scoreboard objectives add myst.walk_progress dummy
 
 # Menu test
 ## A menu answer: a character's ID, or -1 to skip. Triggers can be used without admin permissions.
@@ -66,6 +69,10 @@ scoreboard players set .hold_time myst.global 30
 scoreboard players set .test_ability_reset myst.global 100
 ## How fast NPCs walk (in hundredths of a block per tick). Players walk at about 22.
 scoreboard players set .npc_speed myst.global 15
+## How NPCs move in the walking test: 1 pushes them with Motion, 0 teleports them. Changes on their next trip.
+scoreboard players set .npc_use_motion myst.global 1
+## How long an NPC can be blocked before it teleports to its waypoint (in ticks). Only used with Motion.
+scoreboard players set .npc_stuck_time myst.global 40
 ## The shortest and longest an NPC waits between trips (in ticks). The longest must be higher.
 scoreboard players set .npc_wait_min myst.global 40
 scoreboard players set .npc_wait_max myst.global 120
