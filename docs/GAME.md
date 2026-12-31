@@ -47,10 +47,19 @@ Each round has three phases. Abilities reset at the start of every round.
 | Phase | Length | What happens |
 | --- | --- | --- |
 | **1. Night** | 2–3 minutes, or until a body is found | Everyone is muted (but the game still plays fine if people talk during night). Explore, collect coins, and shake hands. The killer acts. |
-| **2. Daybreak** | Up to 30 seconds; ends early once everyone has chosen | Characters with a "Handshake choose" ability pick their targets. Anyone who [controls an NPC](#controlling-npcs) picks its targets too. |
-| **3. Dinner** | 2-3 minutes | Everyone meets at the dining table, discusses, assigns [trust](#befriending-npcs), and votes. |
+| **2. Daybreak** | Up to 30 seconds; ends early once everyone has chosen | Everyone goes to their own [booth](#choice-booths). They give their [trust](#befriending-npcs) to an NPC, and characters with a "Handshake choose" ability pick their targets. Anyone who [controls an NPC](#controlling-npcs) picks its targets too. |
+| **3. Dinner** | 2–3 minutes of discussion, then 20–30 seconds to vote **(default)** | Everyone discusses at the dining table, votes in their booth, then returns to the table for the result. |
 
 There is one voice channel and there are no private conversations.
+
+### Choice booths
+Making choices is always kept separate from interacting with other people. Shared places are for people, and booths are for choices.
+
+- Every player has their own private booth, where nobody can see or hear them choose.
+- Everyone goes to a booth, even without an ability, so it never reveals who has one.
+- In the booth, the characters you can choose stand in front of you. You punch one to pick it, and punch it again to undo.
+- Punching in a booth never counts as a tap or a handshake.
+- At Night there are no menus. Abilities use [hotbar slots](#activating-abilities), and reporting happens at the body.
 
 ## 5. Handshakes
 Handshakes are the most important action in the game. Most information comes from them.
@@ -88,8 +97,8 @@ Trust decides how NPCs vote, and who controls their abilities.
 - Coins earn extra trust. See [Coins](#coins).
 
 **Giving trust**
-- At Dinner, each human gives all of their trust to **one** NPC they shook hands with that Night. They must choose before voting ends.
-- It takes effect next round.
+- In Daybreak, each human gives all of their trust to **one** NPC they shook hands with that Night. They must choose before Daybreak ends.
+- It takes effect right away, so it counts for that night's vote. **(default)**
 - If you don't choose, or didn't shake hands with an NPC, you lose that trust.
 - Ghosts and killers can befriend NPCs too.
 - If an NPC dies, all trust with it is lost.
@@ -120,7 +129,7 @@ Trust decides how NPCs vote, and who controls their abilities.
 Coins give everyone a small reason to move around the map. They stand in for tasks until Phase 3.
 
 - Coins appear around the map during Night.
-- Every 10 coins turn into 2 [trust](#befriending-npcs), which you give away at Dinner with the rest.
+- Every 10 coins turn into 2 [trust](#befriending-npcs), which you give away in Daybreak with the rest.
 - Leftover coins carry over between rounds. **(default)**
 - Killers can collect coins too, so not collecting them isn't suspicious. **(default)**
 - Ghosts can't collect coins. **(default)**
@@ -139,13 +148,13 @@ Tasks replace or join coins later. They put you at risk while you do them.
 1. Everyone is moved to their seat. Seats are assigned at random at the start of the game and never change.
 2. Most information abilities give their results at Daybreak, right before Dinner. The Host and Sommelier get theirs during Dinner.
 3. Each living NPC announces its role and results.
-4. Everyone eats and discusses. Before voting ends, each human also gives their trust to one NPC.
-5. Each human picks one character to vote for, or skips.
+4. Everyone eats and discusses. There's nothing to choose during this part.
+5. Everyone goes to their [booth](#choice-booths) and picks one character to vote for, or skips. Nobody sees a vote being made.
 6. The votes are counted:
    - A living human's pick counts as 1 vote, plus 1 for each living NPC that follows them.
    - A ghost's pick counts only for the NPCs that follow them. Ghosts have no vote of their own.
    - An NPC that follows nobody doesn't vote.
-7. The character with the most votes is banished. If there's a tie, or "skip" wins, nobody is banished.
+7. Everyone returns to the table for the result. The character with the most votes is banished. If there's a tie, or "skip" wins, nobody is banished.
 8. The game never reveals whether a banished character was a killer. A banished killer becomes a ghost and can keep influencing the vote.
 
 ## 8. Roles
@@ -265,7 +274,7 @@ A corrupted character's ability doesn't work properly, and they aren't told.
 ## 14. Game states
 
 ```
-LOBBY -> SETUP -> NIGHT -> DAYBREAK -> DINNER -> NIGHT (next round)
+LOBBY -> SETUP -> NIGHT -> DAYBREAK -> DINNER -> VOTING -> RESULT -> NIGHT (next round)
                     \          \          \
                      +----------+-----------+--> END
 ```
@@ -275,13 +284,15 @@ LOBBY -> SETUP -> NIGHT -> DAYBREAK -> DINNER -> NIGHT (next round)
 | LOBBY | Reset everything | An admin starts the game |
 | SETUP | Spawn NPCs, assign seats, both killers and their classes, and roles, then tell each player their role | Finished |
 | NIGHT | Reset round data, make one random good character with an ability Drunk, start the timer | The timer ends or a body is found |
-| DAYBREAK | Resolve pending kills, close any open screens, open choice screens | Everyone has chosen or 20 seconds pass, and results have been shown |
-| DINNER | Move everyone to their seats, give the Host their result (first Dinner only), and have NPCs announce theirs | Votes are counted and trust is added |
+| DAYBREAK | Resolve pending kills, and move everyone to their booths to choose targets and give trust | Everyone has chosen or 30 seconds pass, results have been shown, and trust is added |
+| DINNER | Move everyone to their seats, give the Host their result (first Dinner only), and have NPCs announce theirs | The discussion timer ends |
+| VOTING | Move everyone to their booths to vote | The voting timer ends |
+| RESULT | Move everyone back to their seats, count the votes, and banish the chosen character | The result has been shown |
 | END | Announce the winner and reveal all roles | An admin resets the game |
 
 Check the win conditions after every death and banishment.
 
-**Avoid leaking roles in Daybreak:** every human gets a choice screen. Roles without a Handshake choose should still get a dummy ability choice, or how long people take would give roles away. **(default)**
+**Avoid leaking roles in Daybreak:** every human goes to a booth and gives trust. If Daybreak ends early, roles without a Handshake choose should still get a dummy ability choice, or how long people take would give roles away. **(default)**
 
 ## 15. Order of resolution
 At the end of Night:
@@ -290,12 +301,12 @@ At the end of Night:
 3. Record who used an ability, including this phase's picks.
 4. Work out each information role's true answer. For NPC killers, pick yes or no at random instead.
 5. Flip the answer if that character is corrupted.
-6. Show the results, then start Dinner.
+6. Add the trust given in the booths, then update who each NPC follows and who controls it.
+7. Show the results in the booths, then start Dinner.
 
-At the end of Dinner:
+After voting:
 1. Count the votes, using who each NPC followed when Dinner started.
 2. Banish the chosen character, if any.
-3. Add the trust given at Dinner, then update who each NPC follows and who controls it.
 
 ## 16. Data to track
 
@@ -323,7 +334,8 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 - **NPC skins:** the mannequin `profile` can point to a resource pack texture. Bedrock players through Geyser probably won't see those; skins hosted on Mojang's servers are more likely to work.
 - **Mimic:** a datapack can't change a player's skin. Make the killer invisible without particles, hide their name tag, turn off the locator bar, and keep a mannequin with the copied player's `profile` on top of them. Untested, especially its smoothness and how it looks on Bedrock.
 - **Chest tasks:** check where items end up, not clicks, because tapping an item on Bedrock touch controls may only select it. Datapacks can't stop a chest from being closed.
-- **Dialog tasks and choice screens:** Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone.
+- **Choice booths:** build the booths far away and spaced apart, so the map doesn't need them. A datapack can't show an entity to only one player, which is why choices need private booths. The booth mannequins aren't tagged as characters, so punching them isn't a tap. Not built or tested yet.
+- **Dialog tasks and menus:** these are the fallback if booths don't work. Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone. A chest screen is the only way to get a grid on Bedrock without a resource pack.
 - **Test early on Bedrock:** punch detection, Mimic, and particles shown to specific players.
 
 ### How characters look
@@ -353,7 +365,7 @@ Not built yet, except returning taps. NPC logic stays simple, and is based on wh
 - **One movement state at a time:** walking, waiting, approaching, seated, or dead. Shaking hands is separate, so NPCs don't have to stop for it.
 - **Handshakes:** NPCs return every tap. They also sometimes tap someone nearby whom they haven't shaken hands with this round. Without this, NPCs would never shake hands with each other, and an NPC Cleric would need three humans to tap it.
 - **Reporting:** an NPC near a body reports it after a short delay.
-- **Daybreak:** an NPC with Handshake choose picks random names from its own list.
+- **Daybreak:** an NPC with Handshake choose picks random names from its own list. NPCs don't need booths.
 - **Dinner:** it announces its role and results, then votes with whoever it follows. If it follows nobody, it doesn't vote.
 
 **NPC killers**
@@ -484,7 +496,7 @@ Each phase lists what we're testing and what we expect to be weak. Don't judge t
 - **NPCs move and act like robots**, so they're easy to tell apart from people.
 - **Coins are a weak reason to explore**, because all they earn is trust.
 - **Drunk lands on the same few people**, because only the Cleric, Slayer, and Recluse have abilities.
-- **Innocents have little to do**, especially in Daybreak.
+- **Innocents have little to do**, though they still give trust in Daybreak.
 - **The killers' tools are limited**, because both are Butchers and there's no Mimic.
 
 **Included as written**
@@ -672,6 +684,10 @@ None of these are being built. The ideas were:
 - Good: punch to protect, learn someone's alignment, learn someone's role.
 - Evil: learn someone's role.
 - Neutral: view how many people are in each room (now part of the map device idea).
+
+## Trust at Dinner
+- Trust was given at Dinner, before voting ended, and took effect next round. It moved to Daybreak so that everyone has a choice to make there, and handshakes matter the same night.
+- Voting happened at the table during the discussion. It moved to booths, to keep choices separate from people.
 
 ## Earlier dinner and info rules
 - Eating was required to vote.

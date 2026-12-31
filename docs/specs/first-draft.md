@@ -7,7 +7,7 @@ Status: a proposal. Nothing here is built except taps, handshakes, and NPCs that
 ## Main ideas
 - **One state at a time.** `.state myst.global` holds the current game state. Each state has an `enter` and a `tick` function, and only the current one ticks.
 - **Write rules for characters, not players.** Roles, kills, handshakes and votes work the same on NPCs. This also lets NPCs stand in for players in GameTest.
-- **Separate choosing from doing.** A player's slot or menu and an NPC's logic both end by calling the same function, such as `kill/poison`.
+- **Separate choosing from doing.** A player's slot or booth and an NPC's logic both end by calling the same function, such as `kill/poison`.
 - **Store end times instead of countdowns**, as handshakes already do.
 - **Store round numbers instead of resetting.** "Shook hands this round" means the pair's saved round equals the current round.
 - **No tunable numbers inside functions.** Every length, distance and threshold in this plan becomes a `.name` constant in `myst.global`, set in `load`.
@@ -24,7 +24,7 @@ All under `data/myst/function/`.
 | `kill/` | Knife, poison, death, bodies, reporting, ghosts |
 | `role/` | One folder per role, plus Drunk and "registers as evil" |
 | `npc/` | Movement, sensing, and decisions |
-| `menu/` | Builds choice menus and reads the answers |
+| `booth/` | Builds private booths, fills them with choices, and reads the picks |
 | `dinner/` | Seats, announcements, votes, banishing |
 | `trust/` | Coins, trust, and who each NPC follows |
 
@@ -38,7 +38,6 @@ All under `data/myst/function/`.
 | `myst.killed` | Killer | Last round they used their kill |
 | `myst.poison_at` | Character | Game time when poison kills them |
 | `myst.coins`, `myst.trust_free` | Player | Coins, and trust not given yet |
-| `myst.pick` | Player | Menu answer. A `trigger` objective, so players don't need permissions. |
 | `myst.follows` | NPC | ID of the human it follows |
 | `myst.votes` | Character | Votes received this Dinner |
 | `myst.shaken` | `.{lower id}_{higher id}` | Last round this pair shook hands |
@@ -51,7 +50,7 @@ All under `data/myst/function/`.
 ## How each part works
 
 ### States
-`tick` handles characters first, then the current state. LOBBY and END do nothing until an admin runs `game/start` or `game/reset`. NIGHT, DAYBREAK and DINNER save an end time and show it on a bossbar.
+`tick` handles characters first, then the current state. LOBBY and END do nothing until an admin runs `game/start` or `game/reset`. NIGHT, DAYBREAK, DINNER and VOTING save an end time and show it on a bossbar.
 
 ### Map
 Admins place invisible markers with functions in `map/`, and the markers are saved with the world.
@@ -94,16 +93,25 @@ In the walking test, an NPC stands still until it has tapped back, which looked 
 ### Information and Drunk
 `role/registers_evil` is the only function that decides whether a character looks evil, so the Recluse is handled in one place. Each role works out its true answer, then a shared step flips it for Drunk or picks 50/50 for an NPC killer.
 
-### Menus
-Menus are dialogs with one button per name. Each button runs `trigger myst.pick set <id>`. The Cleric's three picks are three menus in a row, which should also work on Bedrock. A chosen name isn't shown again.
+### Booths
+Players make every choice in a private booth, away from other people. See [Choice booths](../GAME.md#choice-booths).
+1. Build a small closed room for each player, far from the map and spaced apart, so neighbors can't be seen or heard.
+2. Fill it with one mannequin per choice, in that character's armor and with their name. They aren't tagged `myst.character`, so the tap system ignores them.
+3. A punch on a mannequin picks it or undoes the pick. A mark above it shows it's picked.
+4. A Confirm button works the same way. When time runs out, the picks so far count.
+5. Move the player back, then clear the booth.
 
-If a player closes a menu, a short command in chat opens it again.
+If booths don't work, use the menus from the [menu test](../TESTING.md#4-menus) instead.
+
+### Daybreak
+1. Move every human to their booth, including ghosts and anyone who died that Night.
+2. Show the NPCs they shook hands with, to give trust to one. Then show the targets for their ability, if they have one.
+3. Add the trust, update who each NPC follows, and show ability results before leaving the booth.
 
 ### Dinner
-1. Move everyone to their seats, and have NPCs announce one at a time.
-2. Open a menu to vote and a menu to give trust. Both close when time runs out.
-3. Add up votes using who each NPC followed when Dinner started, then banish.
-4. Add trust and update who each NPC follows.
+1. Move everyone to their seats, and have NPCs announce one at a time. Nobody chooses anything during the discussion.
+2. Move everyone to their booths to vote.
+3. Move everyone back, and add up votes using who each NPC followed when Dinner started. Then banish.
 
 ## Build order
 Each step ends with GameTest tests, and the ones marked **Play** stop for you to check in game.
@@ -115,7 +123,7 @@ Each step ends with GameTest tests, and the ones marked **Play** stop for you to
 | 2 | States, timers, setup, reset | |
 | 3 | Slots and arming | **Play:** does arming feel good, and does it go off by accident? |
 | 4 | Knife, poison, bodies, reporting, ghosts, win check | |
-| 5 | Menus, voting, banishing | **Play:** a full game with standing NPCs |
+| 5 | Booths, voting, banishing | **Play:** a full game with standing NPCs |
 | 6 | NPC movement, handshakes, reporting, using what worked in step 0 | **Play:** do NPCs get stuck or look wrong? |
 | 7 | Cleric, Slayer, Recluse, NPC announcements | |
 | 8 | NPC killers | |
@@ -128,7 +136,7 @@ This differs slightly from the build order in GAME.md: the map comes first, beca
 A script runs Minecraft's GameTest runner, which loads the pack in a temporary world with no players. It fails on any load error, then runs tests from a separate test datapack.
 
 - **In GameTest:** states, timers, role assignment, information answers, Drunk, votes, trust, win checks, waypoint movement and NPC targeting. NPCs stand in for players.
-- **Only in game:** punches, slots, menus, ghosts, how things look, and anything on Bedrock.
+- **Only in game:** punches, slots, booths, ghosts, how things look, and anything on Bedrock.
 
 ## Test first
 These could change the plan, so each gets a small separate test before the real system is built. No test uses a resource pack.
@@ -139,6 +147,7 @@ These could change the plan, so each gets a small separate test before the real 
 | 1 | **Outfits** | Invisible characters in colored armor, floating names, and a sleeping body | Yes |
 | 2 | **Slots** | Arming, the actionbar text, and telling a knife hit from a tap | Yes |
 | 2 | **Menus** | A menu lists changing names and returns the right one | Yes |
+| 2 | **Booths** | Punching mannequins to pick them, the Confirm button, and moving in and out | |
 | 3 | **NPC walking** | Waypoints, a doorway, stairs, and whether it looks right | Yes |
 | 3 | **NPC behavior** | Finding targets, shaking hands, and 10 NPCs at once. Mostly tested in GameTest. | |
 
@@ -155,12 +164,14 @@ Each has the default this plan uses.
 | How many NPCs? | Enough to reach 10 characters |
 | What is the report button? | Punching the body, because it uses the same detection as taps |
 | Which bluff roles can an NPC killer show? | Innocent or Cleric, even if a real Cleric exists |
-| Are votes public? | Hidden until counted, then everyone sees who voted for whom |
-| Can you change your vote, and does Dinner end early? | Yes, until time runs out. Dinner always lasts the full time. |
+| Is it revealed who voted for whom? | Yes, with the result. Voting itself is private. |
+| Can you change your vote, and does voting end early? | Yes, until you confirm. Discussion and voting always last the full time. |
+| When does trust take effect? | Right away, so it counts for that night's vote |
+| How long is voting? | 20–30 seconds |
 | When are deaths announced? | At the report, for every body that Night, with causes |
 | How do ghosts look? | A gray name and a ghost particle |
 | Can the Slayer kill every round? | Yes, once per round |
 | Poison in the last 10 seconds of Night? | It fails |
 | Someone disconnects? | They stay alive in the game and can rejoin |
 | Someone joins late? | They spectate until the next game |
-| How long is Daybreak? | 30 seconds. GAME.md says both 30 and 20. |
+| How long is Daybreak? | 30 seconds |
