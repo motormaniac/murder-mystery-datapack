@@ -339,7 +339,7 @@ Not built yet, except returning taps. NPC logic stays simple, and is based on wh
 
 **Moving**
 - An NPC picks a random waypoint within about 2 rooms, walks there, and waits a little before picking the next one.
-- Mannequins have no AI, so the datapack moves them a small step every tick. Check in game whether their legs animate.
+- Mannequins have no AI, so the datapack pushes them with `Motion` every tick. This is smooth on Java and Bedrock, and they step up stairs by themselves.
 - Each waypoint lists its neighbors, so a trip is one or two hops and never needs a map-wide search. **(default)**
 - NPCs never leave the waypoint paths, so they can't walk through walls. To reach a character, they walk to a waypoint near them. **(default)**
 - An NPC that makes no progress for a few seconds goes back to its nearest waypoint. **(default)**

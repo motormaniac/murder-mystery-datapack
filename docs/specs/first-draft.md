@@ -84,7 +84,7 @@ NPCs need a proper state machine, built in step 6. Moving and using their hands 
 
 In the walking test, an NPC stands still until it has tapped back, which looked wrong in game.
 
-- **Walking:** face the next waypoint and set `Motion` each tick. Gravity and stairs then work by themselves, but the mannequin can't be `immovable` while it walks. Teleporting looked jerky on Bedrock, and whether Motion looks better there still needs checking. Doorways must stay open.
+- **Walking:** face the next waypoint and set `Motion` each tick. Gravity and stairs then work by themselves, but the mannequin can't be `immovable` while it walks. This is smooth on Java and Bedrock, while teleporting was jerky on Bedrock. Doorways must stay open. Arriving only checks horizontal distance for now, so the real version needs a height check for waypoints above each other.
 - **Choosing a trip:** pick a random neighbor, then sometimes a random neighbor of that one. No route search needed.
 - **Thinking:** only every 10 ticks, and on different ticks for each NPC, to limit lag.
 - **Sensing:** count and pick characters by distance. Walls are ignored.

@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1, 2 and 5 work in game, but NPCs walked jerkily on Bedrock, so test 5 now has a second way to move them. Tests 3 and 4 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
+**Status:** tests 1, 2 and 5 work in game. In test 5, NPCs moved with Motion are smooth on Java and Bedrock, and handle stairs well. Tests 3 and 4 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.
@@ -138,7 +138,7 @@ To start NPCs that were there before, run `/function myst:test/walk/start`.
 | Start the outfit test, then watch it walk | Armor and name follow it | The name lags far behind |
 | Leave it for 5 minutes | It's still walking its route | It's stuck or off its path |
 
-**Compare the two ways to move,** mainly on the phone. NPCs switch on their next trip.
+**Two ways to move:** we're using Motion. Teleporting was jerky on Bedrock, and is only kept for comparison. NPCs switch on their next trip.
 - **Motion (default):** `/scoreboard players set .npc_use_motion myst.global 1` pushes NPCs, so they step up stairs and can't walk through blocks. If one is blocked for 2 seconds, it teleports to its waypoint.
 - **Teleport:** `/scoreboard players set .npc_use_motion myst.global 0` is the original version.
 
