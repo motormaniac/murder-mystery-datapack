@@ -2,6 +2,7 @@
 scoreboard players operation .pick myst = @s myst.pick
 scoreboard players set @s myst.pick 0
 execute if score .pick myst matches ..-1 run return run function myst:test/menu/finish
+execute if score .menu_layout myst.global matches 4 run return run function myst:test/menu/answer_checkboxes
 
 # Players can type any number, so make sure it's a character they could have picked.
 execute store result storage myst:menu pair.player int 1 run scoreboard players get @s myst.id

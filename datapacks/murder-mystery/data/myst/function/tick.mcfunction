@@ -17,3 +17,4 @@ execute if entity @a[tag=myst.slot_test] run function myst:test/slots/tick
 execute as @e[type=minecraft:marker,tag=myst.egg] at @s run function myst:test/walk/use_egg
 execute as @e[tag=myst.walker] at @s run function myst:test/walk/tick
 execute as @a[tag=myst.choosing] at @s run function myst:test/menu/player_tick
+execute if entity @e[type=minecraft:marker,tag=myst.menu_chest] run function myst:test/menu/chest/tick

@@ -92,9 +92,21 @@ Used abilities come back after 5 seconds.
 ## 4. Menus
 **Set up**
 1. Spawn at least 4 NPCs, so there are names left after three picks. The Spawn NPC egg from [test 5](#5-npc-walking) is quickest.
-2. `/function myst:test/menu/start` opens a menu for every player. Each player picks three characters, one menu at a time.
+2. Open a layout for every player with one of these:
 
-**Clean up:** `/function myst:test/menu/stop`
+| Command | Layout | Expected on the phone |
+| --- | --- | --- |
+| `/function myst:test/menu/list` | One column of buttons | The same |
+| `/function myst:test/menu/grid` | 3 columns of buttons | One column. Geyser's code ignores columns. |
+| `/function myst:test/menu/dropdown` | A dropdown and a Confirm button | A dropdown, plus an extra "select action" dropdown that only has Confirm |
+| `/function myst:test/menu/checkboxes` | A checkbox for each name, to make every pick at once | Switches, plus the same extra dropdown |
+| `/function myst:test/menu/chest/create` | A chest where you stand, with a grid of colored chestplates | A real grid |
+
+In the list, grid and dropdown, each player picks three characters, one menu at a time. The chest only says who you picked, and is shared by everyone. Don't put items in it, because they get deleted.
+
+**Clean up:** `/function myst:test/menu/stop`, and `/function myst:test/menu/chest/remove` for chests.
+
+**Compare the layouts:** which is quickest to read and tap on a phone, and which still works with 10 names?
 
 Try everything on Java and the phone.
 
@@ -106,6 +118,8 @@ Try everything on Java and the phone.
 | Close the menu without picking, then click the message in chat | The menu opens again | You're stuck without a choice |
 | Choose Skip | Chat says you finished | The menu opens again |
 | Have two players pick at the same time | Each gets their own picks | Picks get mixed up |
+| Tick more than three checkboxes | You're told it's too many, and the menu opens again | It accepts them |
+| Click a chestplate in the chest, by mouse and by tapping | Chat says who you picked once, the item goes back, and nothing stays in your hand | It needs several taps, picks the wrong one, or you keep the item |
 | Use it as a player without admin permissions | Works the same | A permission error or warning |
 
 If the phone can't click the chat message, type `/trigger myst.menu`.

@@ -46,6 +46,10 @@ scoreboard objectives add myst.menu trigger
 scoreboard objectives add myst.picks dummy
 ## 1 if a player has picked a character. Held by fake players named ".{player id}_{character id}".
 scoreboard objectives add myst.picked dummy
+## How many characters were in a player's last menu.
+scoreboard objectives add myst.options dummy
+## Which character each checkbox stood for. Held by fake players named ".{player id}_{checkbox number}".
+scoreboard objectives add myst.option dummy
 
 # Settings
 ## How long a player has to reciprocate a handshake (in ticks)
@@ -88,3 +92,7 @@ scoreboard players set .npc_max_hops myst.global 2
 scoreboard players set .egg_reach myst.global 3
 ## How many names each player picks in the menu test
 scoreboard players set .test_picks myst.global 3
+## Which menu layout the test uses: 1 list, 2 grid, 3 dropdown, 4 checkboxes
+scoreboard players set .menu_layout myst.global 1
+## How many columns the grid menu has. Bedrock ignores this.
+scoreboard players set .menu_columns myst.global 3
