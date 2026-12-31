@@ -84,7 +84,8 @@ Used abilities come back after 5 seconds.
 | Hit someone with the knife right after another player punches them | Note what happens. The damage cooldown will probably block it. | |
 | Read the slot text while moving | Easy to read, and doesn't flicker | Cut off or flickering |
 | Watch the other player use slots 3 and 4 | You can't tell | Anything gives it away |
-| Look at the knife on Java and on the phone | It looks like a sword | It looks like a stick. Likely on the phone, because it's a stick underneath. |
+| Look at the knife on Java and on the phone | It looks like an iron sword | It looks like anything else |
+| Hit someone with the knife while another character stands right beside them | Only the target flashes red | Both do |
 
 **If it fails:** use identical items in every slot.
 
