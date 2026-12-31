@@ -35,4 +35,6 @@ scoreboard players operation .step_z myst -= .z myst
 data modify storage myst:walk motion set from entity @s Motion
 execute store result storage myst:walk motion[0] double 0.0001 run scoreboard players get .step_x myst
 execute store result storage myst:walk motion[2] double 0.0001 run scoreboard players get .step_z myst
+execute store result score .grounded myst run data get entity @s OnGround
+execute if score .grounded myst matches 1 run function myst:test/walk/maybe_jump
 data modify entity @s Motion set from storage myst:walk motion

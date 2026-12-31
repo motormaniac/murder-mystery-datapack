@@ -67,8 +67,14 @@ scoreboard players set .arm_time myst.global 10
 scoreboard players set .hold_time myst.global 30
 ## How long before a used ability comes back in the slot test (in ticks)
 scoreboard players set .test_ability_reset myst.global 100
-## How fast NPCs walk (in hundredths of a block per tick). Players walk at about 22.
-scoreboard players set .npc_speed myst.global 15
+## How fast NPCs move (in hundredths of a block per tick). Players walk at about 22 and sprint at about 28.
+scoreboard players set .npc_speed myst.global 28
+## How likely a moving NPC on the ground is to jump each tick (in percent). 0 never jumps, 100 always does. Only used with Motion.
+scoreboard players set .npc_jump_chance myst.global 4
+## How hard NPCs jump (in hundredths of a block per tick). Players jump at 42.
+scoreboard players set .npc_jump_power myst.global 42
+## How long an NPC can be blocked before it tries jumping (in ticks)
+scoreboard players set .npc_blocked_jump myst.global 4
 ## How NPCs move in the walking test: 1 pushes them with Motion, 0 teleports them. Changes on their next trip.
 scoreboard players set .npc_use_motion myst.global 1
 ## How long an NPC can be blocked before it teleports to its waypoint (in ticks). Only used with Motion.

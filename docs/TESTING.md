@@ -133,6 +133,9 @@ To start NPCs that were there before, run `/function myst:test/walk/start`.
 | Do this | Pass | Fail |
 | --- | --- | --- |
 | Watch an NPC walk between waypoints, on Java and the phone | Smooth, with moving legs, facing where it's going | It slides, stutters or faces the wrong way |
+| Run next to it while sprinting | It keeps pace with you | It's clearly faster or slower |
+| Watch it jump, on Java and the phone | Looks like a player jumping, and it lands before stopping | It jerks, floats or gets stuck on something |
+| Send it over a full block | It jumps up | It stops, then teleports |
 | Send it through a doorway and up stairs | It gets through and looks acceptable | It clips badly, floats or sinks |
 | Tap it while it's walking | It stops, taps back, then walks on. Stopping is a known problem, to fix when NPCs get a real state machine. | It doesn't react, or stays stopped |
 | Start the outfit test, then watch it walk | Armor and name follow it | The name lags far behind |
@@ -142,7 +145,12 @@ To start NPCs that were there before, run `/function myst:test/walk/start`.
 - **Motion (default):** `/scoreboard players set .npc_use_motion myst.global 1` pushes NPCs, so they step up stairs and can't walk through blocks. If one is blocked for 2 seconds, it teleports to its waypoint.
 - **Teleport:** `/scoreboard players set .npc_use_motion myst.global 0` is the original version.
 
-To change the speed, run `/scoreboard players set .npc_speed myst.global 20`. Players walk at about 22.
+**Speed and jumping**
+- `.npc_speed` is 28, about the same as a sprinting player. Walking is about 22.
+- `.npc_jump_chance` is 4, a 4% chance each tick on the ground. 0 turns random jumps off, and 100 makes NPCs jump constantly.
+- NPCs also jump when something blocks them, so they can climb full blocks.
+
+For example, run `/scoreboard players set .npc_jump_chance myst.global 100`.
 
 **If it fails:** have an invisible mob do the walking, with the NPC following it.
 
