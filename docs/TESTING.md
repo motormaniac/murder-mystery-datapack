@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1 and 2 work in game. Tests 3, 4 and 5 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
+**Status:** tests 1, 2 and 5 work in game. Tests 3 and 4 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.
@@ -134,7 +134,7 @@ To start NPCs that were there before, run `/function myst:test/walk/start`.
 | --- | --- | --- |
 | Watch an NPC walk between waypoints, on Java and the phone | Smooth, with moving legs, facing where it's going | It slides, stutters or faces the wrong way |
 | Send it through a doorway and up stairs | It gets through and looks acceptable | It clips badly, floats or sinks |
-| Tap it while it's walking | It stops, taps back, then walks on | It doesn't react, or stays stopped |
+| Tap it while it's walking | It stops, taps back, then walks on. Stopping is a known problem, to fix when NPCs get a real state machine. | It doesn't react, or stays stopped |
 | Start the outfit test, then watch it walk | Armor and name follow it | The name lags far behind |
 | Leave it for 5 minutes | It's still walking its route | It's stuck or off its path |
 

@@ -78,7 +78,12 @@ Players never really die, because a respawn screen would interrupt the game and 
 4. Update the living counts, then check for a win.
 
 ### NPCs
-Each NPC runs one state: waiting, walking, approaching, or replying.
+NPCs need a proper state machine, built in step 6. Moving and using their hands are tracked separately, so an NPC can tap someone back without stopping.
+- **Moving:** waiting, walking, or approaching.
+- **Hands:** free, or about to tap back.
+
+In the walking test, an NPC stands still until it has tapped back, which looked wrong in game.
+
 - **Walking:** face the next waypoint and teleport about 0.2 blocks each tick. Stairs need a waypoint at the top and bottom, and doorways must stay open.
 - **Choosing a trip:** pick a random neighbor, then sometimes a random neighbor of that one. No route search needed.
 - **Thinking:** only every 10 ticks, and on different ticks for each NPC, to limit lag.

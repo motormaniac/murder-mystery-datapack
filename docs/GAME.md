@@ -350,7 +350,7 @@ Not built yet, except returning taps. NPC logic stays simple, and is based on wh
 - Each NPC remembers who it shook hands with this round.
 
 **Acting**
-- **One state at a time:** walking, waiting, approaching, shaking hands, seated, or dead. **(default)**
+- **One movement state at a time:** walking, waiting, approaching, seated, or dead. Shaking hands is separate, so NPCs don't have to stop for it.
 - **Handshakes:** NPCs return every tap. They also sometimes tap someone nearby whom they haven't shaken hands with this round. Without this, NPCs would never shake hands with each other, and an NPC Cleric would need three humans to tap it.
 - **Reporting:** an NPC near a body reports it after a short delay.
 - **Daybreak:** an NPC with Handshake choose picks random names from its own list.
