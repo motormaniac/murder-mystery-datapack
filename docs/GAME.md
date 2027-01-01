@@ -379,7 +379,7 @@ Not built yet, except returning taps. NPC logic stays simple, and is based on wh
 - They show a bluff role, and announce a 50/50 result if that role gives one.
 
 ### Activating abilities
-Players need to choose and use abilities without anyone else noticing. None of this is built yet, except a test of [hidden items](#option-hidden-items).
+Players need to choose and use abilities without anyone else noticing. None of this is built yet, except tests of [slots](TESTING.md#3-slots) and [hidden items](TESTING.md#7-hidden-items).
 
 **Decided**
 - The first test uses [slot detection](#option-slot-detection-first-test).
