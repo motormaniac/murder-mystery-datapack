@@ -1,0 +1,31 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:creeper_spawn_egg",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:entity_data": { "id": "minecraft:creeper", "powered": true, "ignited": true }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "modifier": {
+    "type": "minecraft:set_custom_data",
+    "tag": { "freeze": { "powerup": true } }
+  }
+}

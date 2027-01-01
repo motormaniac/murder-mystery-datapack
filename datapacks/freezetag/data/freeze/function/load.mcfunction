@@ -19,9 +19,13 @@ scoreboard players add .running freeze.global 0
 scoreboard players add .session freeze.global 0
 ## Ticks until the next round, or 0 while a round is being played
 scoreboard players add .reset_in freeze.global 0
+## Ticks until everyone gets a powerup
+scoreboard players add .next_powerup freeze.global 0
 
 # Constants
 ## How long a hider can't be frozen after being unfrozen (in ticks)
 scoreboard players set .safe_time freeze.global 40
 ## How long after the seekers win the next round starts (in ticks)
 scoreboard players set .win_delay freeze.global 100
+## How often everyone gets a random powerup (in ticks)
+scoreboard players set .powerup_gap freeze.global 400

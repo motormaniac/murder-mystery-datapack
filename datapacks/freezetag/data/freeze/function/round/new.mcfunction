@@ -10,6 +10,7 @@ scoreboard players add .session freeze.global 1
 execute as @e[tag=freeze.player] run function freeze:player/reset
 execute as @a[tag=freeze.player] run function freeze:player/reset
 
+function freeze:powerup/reset
 function freeze:round/pick_seekers with storage freeze:round
 tag @e remove freeze.was_seeker
 
