@@ -2,7 +2,7 @@
 
 How [choice booths](../GAME.md#choice-booths) work, and how to test them on their own.
 
-Status: built, and the logic passes its GameTest tests. Nobody has tried it in game yet, on Java or a phone.
+Status: built, and the logic passes its GameTest tests. The first version was tried in game. Phones were hard to aim with, and characters were too far away, so the layout and click detection changed. The new version hasn't been tried in game yet.
 
 ## What booths do
 A booth asks one player to pick exactly N characters. It knows nothing about trust, roles or votes. Those systems tag who can be picked, then read the picks.
@@ -17,8 +17,8 @@ A booth asks one player to pick exactly N characters. It knows nothing about tru
 A player can answer several questions in a row without leaving the booth.
 
 ## For the player
-- Copies of the characters stand in rows, up to 5 in each. Each has a checkbox beside its name.
-- Aim at one and punch to tick or untick it. Whatever you're aiming at is highlighted.
+- Copies of the characters stand in rows, up to 5 in each. Each has a checkbox above its name. Skip is on the left and Confirm is on the right.
+- Punch or tap one to tick or untick it. Whatever is in the middle of your screen is highlighted.
 - Ticked characters turn green and get green particles that only you can see.
 - **Confirm** only works with exactly the right number ticked. Otherwise you get an error and keep your picks.
 - **Skip** picks at random, except in a vote, where it picks nobody.
@@ -39,12 +39,15 @@ function myst:booth/ask {question:2,picks:3,skip:"random",title:"Are any of thes
 To pick for an NPC they control, set the player's `myst.chooser` to the NPC's ID first. NPCs choosing for themselves skip booths: tag the options, run `choice/random`, then `choice/save`.
 
 ## Decisions
-- **Clicks and aiming are separate.** Datapacks can't detect a punch at empty air, so an invisible interaction entity right in front of the player catches every click. A ray from their eyes finds the target. This way, distance doesn't matter.
+- **Each choice has its own click box near the player.** It's an invisible interaction entity on the line from their eyes to the character, shrunk to match, so it covers the character on screen. This way, phones can tap a character directly, however far away it stands.
+  - Phones can only tap things within about 3 blocks. The `entity_interaction_range` attribute doesn't change that, which we confirmed in game.
+  - The first version had one big box and used a ray from the eyes to find the target. Phones have no crosshair, so it was hard to aim.
+- **The ray is only for highlighting.** It goes through the same boxes, so on Java the highlight always matches what you'd click.
 - **Right-clicking works too**, because phones don't always send a punch. Clicks less than 5 ticks apart count as one, so holding the button doesn't flicker the checkbox.
 - **Particles instead of glowing.** Other booths could see glowing through walls.
 - **Names have `>` `<` around them when aimed at**, as well as a blue background, in case a device doesn't show one of them.
 - **Copies aren't tagged `myst.character`**, so taps, NPCs and living counts ignore them.
-- **Players can't walk.** Low barriers hold them, and they're teleported back if they get out.
+- **Players can't walk.** The boxes only line up from one spot, so low barriers hold them, and they're pulled back if they move more than 0.1 blocks.
 - **Disconnecting is safe.** A player who rejoins continues, or is moved out if the booths have closed.
   - While they're offline their timer doesn't run, so whatever closes the booths shouldn't wait for them.
 
@@ -63,9 +66,11 @@ Check all of this on Java and a phone:
 | --- | --- | --- |
 | Enter the booth | You arrive quickly, facing the choices | A long loading screen, or you're stuck or facing a wall |
 | Look around | Every name and the instructions are readable | Text overlaps, is cut off or too small |
-| Aim at each character | The right one is highlighted, without delay | The wrong one, or nothing |
+| On Java, aim at each character | The right one is highlighted, without delay | The wrong one, or nothing |
 | Punch and right-click to tick and untick | Each click changes it once | Missed or double clicks |
-| On a phone, tap a character away from the middle of the screen | Note what happens. The ray follows the middle of the screen, not your finger. | |
+| On a phone, tap every character and button without turning | The one you tapped changes | A different one changes, or nothing |
+| On a phone, look at the highlight while tapping | It doesn't confuse you | It looks like you're choosing whoever is highlighted |
+| Try to walk and jump | You stay in place, and it isn't distracting | The screen jitters badly, or clicks stop lining up |
 | Confirm with the wrong number | A clear error, and your picks stay | It continues, or you don't notice the error |
 | Skip a question, then skip the vote | Random picks, then nobody | Anything else |
 | Answer all three questions | You finish comfortably in 30 seconds | You run out of time |

@@ -9,6 +9,7 @@ scoreboard players operation .last_row myst /= .booth_columns myst.global
 execute if score .options myst matches 0 run scoreboard players set .last_row myst 0
 scoreboard players operation .y myst = .last_row myst
 scoreboard players operation .y myst *= .booth_row_height myst.global
+scoreboard players operation .y myst += .booth_first_row_height myst.global
 scoreboard players operation .y myst += .booth_title_height myst.global
 execute store result storage myst:booth ask.y double 0.1 run scoreboard players get .y myst
 scoreboard players operation .z myst = .last_row myst

@@ -127,22 +127,33 @@ scoreboard players set .booth_count myst.global 8
 scoreboard players set .booth_spacing myst.global 40
 ## How long a player has in a booth, for all of their questions together (in ticks)
 scoreboard players set .booth_time myst.global 600
-## How many choices fit in a row, and the distance between them (in tenths of a block)
+## How many choices fit in a row, and the distance between them (in tenths of a block).
 scoreboard players set .booth_columns myst.global 5
-scoreboard players set .booth_column_gap myst.global 20
-## How far away the first row is, and how much farther and higher each next one is (in tenths of a block)
-scoreboard players set .booth_row_distance myst.global 60
-scoreboard players set .booth_row_gap myst.global 20
-scoreboard players set .booth_row_height myst.global 30
-## How far away the Confirm and Skip buttons are (in tenths of a block)
-scoreboard players set .booth_button_distance myst.global 40
-## How high the instructions float above the last row's feet (in tenths of a block)
-scoreboard players set .booth_title_height myst.global 29
-## How far a player can aim in a booth (in quarter blocks)
-scoreboard players set .booth_aim_steps myst.global 60
+scoreboard players set .booth_column_gap myst.global 13
+## How far away the first row is, and how high its feet are compared to the player's (in tenths of a block)
+scoreboard players set .booth_row_distance myst.global 45
+scoreboard players set .booth_first_row_height myst.global -4
+## How much farther and higher each next row is (in tenths of a block)
+scoreboard players set .booth_row_gap myst.global 5
+scoreboard players set .booth_row_height myst.global 23
+## How high names float above a choice's feet, and how high the instructions float above the last row's feet (in tenths of a block)
+scoreboard players set .booth_label_height myst.global 19
+scoreboard players set .booth_title_height myst.global 24
+## How far to each side the Confirm and Skip buttons are, how high they are, and their size (in tenths of a block)
+scoreboard players set .booth_button_side myst.global 40
+scoreboard players set .booth_button_height myst.global 9
+scoreboard players set .booth_button_width myst.global 16
+scoreboard players set .booth_button_tall myst.global 5
+## How much space around each choice can be clicked (in tenths of a block)
+scoreboard players set .booth_hitbox_width myst.global 8
+scoreboard players set .booth_hitbox_height myst.global 22
+## How close the click boxes are, compared to what they cover (in percent). Phones can only tap within about 3 blocks.
+scoreboard players set .booth_hitbox_percent myst.global 36
+## How far away highlighting works in a booth (in tenths of a block). Has to reach every click box.
+scoreboard players set .booth_aim_steps myst.global 40
 ## How long after a click in a booth before another one counts (in ticks)
 scoreboard players set .booth_click_gap myst.global 5
-## How far a player can move in a booth before being pulled back (in tenths of a block)
-scoreboard players set .booth_leash myst.global 13
+## How far a player can move in a booth before being pulled back (in tenths of a block). Click boxes only line up when they're close to the center.
+scoreboard players set .booth_leash myst.global 1
 ## How often the particles and actionbar in a booth update (in ticks)
 scoreboard players set .booth_refresh myst.global 5

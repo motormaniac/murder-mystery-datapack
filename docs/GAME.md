@@ -57,7 +57,7 @@ Making choices is always kept separate from interacting with other people. Share
 
 - Every player has their own private booth, where nobody can see or hear them choose.
 - Everyone goes to a booth, even without an ability, so it never reveals who has one.
-- In the booth, copies of the characters you can choose stand in front of you, each with a checkbox. Aim at one and punch to tick or untick it.
+- In the booth, copies of the characters you can choose stand in front of you, each with a checkbox. Punch or tap one to tick or untick it.
 - **Confirm** only works with exactly the right number ticked.
 - **Skip** picks at random. In a vote, it votes for nobody.
 - If time runs out, a full set of ticks counts as your choice, even without confirming. Anything else counts as a skip.
