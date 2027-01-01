@@ -26,6 +26,22 @@ execute if score .time ftest matches 124 run function ftest:check_free {name:"an
 execute if score .time ftest matches 136 run function ftest:tap {from:"s",to:"a"}
 execute if score .time ftest matches 136 run function ftest:check_frozen {name:"an unfrozen hider can be frozen again later"}
 execute if score .time ftest matches 138 run function ftest:check_refill
-execute if score .time ftest matches 140 run function freeze:stop
-execute if score .time ftest matches 142 run function ftest:check_stop
-execute if score .time ftest matches 145 run say DONE
+# Freeze everyone else too, so the seeker wins. The next round starts 100 ticks later.
+execute if score .time ftest matches 139 run function ftest:check_no_win
+execute if score .time ftest matches 140 run function ftest:tap {from:"s",to:"b"}
+execute if score .time ftest matches 140 run function ftest:tap {from:"s",to:"c"}
+execute if score .time ftest matches 143 run function ftest:check_win
+execute if score .time ftest matches 155 as @e[tag=ftest.c] run function freeze:hider/release
+execute if score .time ftest matches 160 run function ftest:tap {from:"s",to:"c"}
+execute if score .time ftest matches 160 run function ftest:check_paused
+execute if score .time ftest matches 237 run function ftest:check_waiting
+execute if score .time ftest matches 245 run function ftest:check_new_round {seekers:1,hiders:3,name:"a new round has 1 different seeker, and nobody is frozen"}
+# Win again with 2 seekers.
+execute if score .time ftest matches 250 run team join freeze.seeker @e[tag=ftest.player,team=freeze.hider,limit=1]
+execute if score .time ftest matches 250 run function ftest:freeze_all
+execute if score .time ftest matches 355 run function ftest:check_new_round {seekers:2,hiders:2,name:"a new round keeps the number of seekers, and picks different ones"}
+# Stop during a countdown.
+execute if score .time ftest matches 360 run function ftest:freeze_all
+execute if score .time ftest matches 365 run function freeze:stop
+execute if score .time ftest matches 367 run function ftest:check_stop
+execute if score .time ftest matches 370 run say DONE

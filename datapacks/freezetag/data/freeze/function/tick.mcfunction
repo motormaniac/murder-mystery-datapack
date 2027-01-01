@@ -1,5 +1,5 @@
 # Called by the server every tick.
-# Clean up players who were offline when their game stopped.
+# Clean up players who were offline when their round ended.
 execute as @e[tag=freeze.player] unless score @s freeze.session = .session freeze.global run function freeze:player/leave
 execute unless score .running freeze.global matches 1 run return 0
 
@@ -14,3 +14,7 @@ execute as @e[tag=freeze.frozen,team=!freeze.hider] run function freeze:hider/re
 execute as @a[tag=freeze.player] run function freeze:kit/tick
 # Dropped kit items would pile up, since they're replaced right away.
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{freeze:{kit:1b}}] run kill @s
+
+execute if score .reset_in freeze.global matches 1.. run return run function freeze:round/countdown
+# Dead players are only found by @a, and still count as free.
+execute if entity @e[tag=freeze.player,team=freeze.hider] unless entity @e[tag=freeze.player,team=freeze.hider,tag=!freeze.frozen] unless entity @a[tag=freeze.player,team=freeze.hider,tag=!freeze.frozen] run function freeze:round/win
