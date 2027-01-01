@@ -4,6 +4,7 @@ Minecraft 26.3 datapack and resource pack, deployed with [Git Pack Manager](http
 
 ## Structure
 - `datapacks/murder-mystery/`: the datapack. Functions go in `data/myst/function/`.
+- `datapacks/freezetag/`: a separate freeze tag game, with the namespace `freeze`. Start it with `/function freeze:start` and end it with `/function freeze:stop`. To choose the seekers, run `/team join freeze.seeker <player>` first. Otherwise one is picked at random.
 - `resourcepacks/0-base/`: the base resource pack. Every resource pack folder needs a number prefix (`10-name`); lower numbers override higher ones.
 - `geyser/`: the [Bedrock pack](#bedrock-pack) and item mappings for Geyser. It's outside `resourcepacks/` because Git Pack Manager only handles Java packs.
 
