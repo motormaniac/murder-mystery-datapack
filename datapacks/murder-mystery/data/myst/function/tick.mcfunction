@@ -12,6 +12,8 @@ execute as @e[tag=myst.dressed] at @s run function myst:test/outfit/move_name
 execute store result score .now myst run time query gametime
 execute as @e[tag=myst.npc] if score @s myst.reply_at <= .now myst at @s run function myst:npc/reply
 
+execute as @e[tag=myst.in_booth] at @s run function myst:booth/tick
+
 # Only do anything during the slot, walking and menu tests.
 execute if entity @a[tag=myst.slot_test] run function myst:test/slots/tick
 execute as @e[type=minecraft:marker,tag=myst.egg] at @s run function myst:test/walk/use_egg

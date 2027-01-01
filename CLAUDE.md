@@ -28,7 +28,15 @@ Start every `.mcfunction` file with a comment explaining, at a high level, what 
 # Called as the color station's marker, at the center of its chest, every tick.
 ```
 
+### Subsystems
+Every subsystem, such as booths or kills, must be testable without the others being finished.
+- Subsystems only reach each other through the character interface and saved data, never another subsystem's internal functions. See `docs/specs/first-draft.md`.
+- Anything a subsystem needs from another must be possible to fake with a command, tag or score.
+- Each one has its own GameTest tests. If it has to be judged in game, it also has a `test/{subsystem}/start` and `stop` that fake what it needs and run the real code.
+- Real code never calls anything in `test/`.
+
 ## Testing
 - Don't test entity interactions, such as players punching each other, on a server. The user tests these manually, so say what needs to be checked in game.
 - For automated tests, such as load errors, scoreboard values and tag logic, only use Minecraft's GameTest runner. Don't start a normal server unless the user asks.
-- Run it with Java 25: `java -DbundlerMainClass=net.minecraft.gametest.Main -jar server.jar --packs <folder of packs> --universe <temp folder> --tests <test id>`. Loading errors show up in its output, even if the tests pass.
+- Run every test with `SERVER_JAR=<path to the 26.3 server.jar> tests/run.sh`. The tests are in `tests/pack`, and report with `say PASS` or `say FAIL`. Mannequins stand in for players.
+- The script runs this with Java 25: `java -DbundlerMainClass=net.minecraft.gametest.Main -jar server.jar --packs <folder of packs> --universe <temp folder> --tests <test id>`. Loading errors show up in its output, even if the tests pass.

@@ -6,7 +6,7 @@ Status: a proposal. Nothing here is built except taps, handshakes, and NPCs that
 
 ## Main ideas
 - **One state at a time.** `.state myst.global` holds the current game state. Each state has an `enter` and a `tick` function, and only the current one ticks.
-- **Write rules for characters, not players.** Roles, kills, handshakes and votes work the same on NPCs. This also lets NPCs stand in for players in GameTest.
+- **Write rules for characters, not players.** Roles, kills, handshakes and votes work the same on NPCs. This also lets NPCs stand in for players in GameTest. See [Character interface](#character-interface).
 - **Separate choosing from doing.** A player's slot or booth and an NPC's logic both end by calling the same function, such as `kill/poison`.
 - **Store end times instead of countdowns**, as handshakes already do.
 - **Store round numbers instead of resetting.** "Shook hands this round" means the pair's saved round equals the current round.
@@ -21,12 +21,70 @@ All under `data/myst/function/`.
 | `map/` | Admin tools for placing waypoints, seats, spawns and coins |
 | `character/`, `handshake/` | Already exist. `character/` also dresses characters in their colored armor. Later systems hook into `on_tapped` and `on_handshake`. |
 | `slot/` | Reads the selected hotbar slot, arms abilities, draws the actionbar |
+| `player/` | What only players do when an event happens, such as becoming a spectator |
+| `choice/` | Saves picks for any character |
 | `kill/` | Knife, poison, death, bodies, reporting, ghosts |
 | `role/` | One folder per role, plus Drunk and "registers as evil" |
 | `npc/` | Movement, sensing, and decisions |
 | `booth/` | Builds private booths, fills them with choices, and reads the picks |
 | `dinner/` | Seats, announcements, votes, banishing |
 | `trust/` | Coins, trust, and who each NPC follows |
+
+## Character interface
+Players and NPCs are both characters, and share one set of functions. This matters most at Night, when they do the same things in the same places. It extends the [interface that already exists](../DESIGN.md#characters).
+
+There are three layers:
+1. **Deciding** is different for each. Players use punches, slots and booths. NPCs use their logic in `npc/`.
+2. **Actions** are shared. Both call the same function to do something, and it applies the rules, such as cooldowns and the kill limit.
+3. **Events** are shared, and tell a character that something happened to it.
+
+| Actions | Runs as | Other character's tag |
+| --- | --- | --- |
+| `handshake/tap` (built) | Anything | `myst.tapper`, `myst.tapped` |
+| `kill/knife`, `kill/poison` | The killer | `myst.tapped` |
+| `role/slayer/use` | The Slayer | `myst.tapped` |
+| `kill/report` | The character reporting | The body: `myst.tapped` |
+| `choice/save` (built) | Anything | The picks: `myst.chosen` |
+
+| Events | When |
+| --- | --- |
+| `character/on_tap`, `on_tapped`, `on_handshake` (built) | During a tap or handshake |
+| `character/on_night_start` | Night begins |
+| `character/on_death` | They were killed or banished |
+
+**Rules**
+- **Inheriting:** an event runs its shared part first, then `player/{event}` or `npc/{event}` if that kind needs something extra. For example, `on_death` always leaves a body, then a player becomes a spectator and an NPC is removed.
+- Only events check for `myst.npc`. Actions, roles and kills never do.
+- Arming is shared too. `myst.armed` can be on any character, so an NPC killer poisons someone by arming itself and then tapping, like a player does.
+- Actions check their own rules and never trust the caller, so an NPC can't do anything a player couldn't.
+- Daybreak and Dinner only share [picks](booths.md#where-the-character-interface-fits). How players and NPCs make them is separate.
+
+## Subsystems
+Each subsystem is built, tested and polished alone before they're combined. The rules for this are in [CLAUDE.md](../../CLAUDE.md).
+
+| Subsystem | Folders | What its tests fake |
+| --- | --- | --- |
+| Handshakes | `handshake/` | Nothing |
+| Ability slots | `slot/` | Abilities that only show a message |
+| Kills and bodies | `kill/` | Who the killer is, and NPCs that stand still as victims |
+| [Booths](booths.md) | `booth/`, `choice/` | Who can be picked |
+| NPC behavior | `npc/` | A small test house, and a body |
+| Round flow | `game/`, `dinner/` | Results and votes |
+| Roles and Drunk | `role/` | Handshake records and picks |
+| Trust and votes | `trust/` | Trust amounts and picks |
+
+The win check is part of `game/`, and is tested with deaths set by command. Outfits and map tools are shared by all of them.
+
+### Removing the old manual tests
+The tests in [TESTING.md](../TESTING.md) were experiments, and new subsystems don't have to follow their structure. Each one is deleted, along with its section there, once the real version replaces it:
+
+| Old test | Delete when |
+| --- | --- |
+| `test/menu` | Booths work in game |
+| `test/taps` | Handshakes have GameTest tests |
+| `test/slots` | `slot/` and `kill/` exist. Until then, `character/on_tap` and `handshake/punch_check` call it, which breaks the rule above. |
+| `test/walk` | `npc/` and `map/` have taken over its movement and waypoint eggs |
+| `test/outfit` | `character/` dresses characters |
 
 ## Data
 | Objective | Held by | Meaning |
@@ -94,11 +152,11 @@ In the walking test, an NPC stands still until it has tapped back, which looked 
 `role/registers_evil` is the only function that decides whether a character looks evil, so the Recluse is handled in one place. Each role works out its true answer, then a shared step flips it for Drunk or picks 50/50 for an NPC killer.
 
 ### Booths
-Players make every choice in a private booth, away from other people. See [Choice booths](../GAME.md#choice-booths).
+Players make every choice in a private booth, away from other people. This is a summary of the [booth plan](booths.md).
 1. Build a small closed room for each player, far from the map and spaced apart, so neighbors can't be seen or heard.
 2. Fill it with one mannequin per choice, in that character's armor and with their name. They aren't tagged `myst.character`, so the tap system ignores them.
-3. A punch on a mannequin picks it or undoes the pick. A mark above it shows it's picked.
-4. A Confirm button works the same way. When time runs out, the picks so far count.
+3. Aiming at a mannequin and punching ticks or unticks it.
+4. Confirm needs exactly the right number, and Skip picks at random. When time runs out, a full set counts and anything else is a skip.
 5. Move the player back, then clear the booth.
 
 If booths don't work, use the menus from the [menu test](../TESTING.md#4-menus) instead.
@@ -147,7 +205,7 @@ These could change the plan, so each gets a small separate test before the real 
 | 1 | **Outfits** | Invisible characters in colored armor, floating names, and a sleeping body | Yes |
 | 2 | **Slots** | Arming, the actionbar text, and telling a knife hit from a tap | Yes |
 | 2 | **Menus** | A menu lists changing names and returns the right one | Yes |
-| 2 | **Booths** | Punching mannequins to pick them, the Confirm button, and moving in and out | |
+| 2 | **Booths** | Aiming and punching to pick, the buttons, and moving in and out | [Yes](booths.md#testing) |
 | 3 | **NPC walking** | Waypoints, a doorway, stairs, and whether it looks right | Yes |
 | 3 | **NPC behavior** | Finding targets, shaking hands, and 10 NPCs at once. Mostly tested in GameTest. | |
 

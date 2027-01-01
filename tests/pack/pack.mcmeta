@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Murder Mystery tests",
+    "min_format": [121, 0],
+    "max_format": 121
+  }
+}

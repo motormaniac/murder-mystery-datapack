@@ -57,7 +57,10 @@ Making choices is always kept separate from interacting with other people. Share
 
 - Every player has their own private booth, where nobody can see or hear them choose.
 - Everyone goes to a booth, even without an ability, so it never reveals who has one.
-- In the booth, the characters you can choose stand in front of you. You punch one to pick it, and punch it again to undo.
+- In the booth, copies of the characters you can choose stand in front of you, each with a checkbox. Aim at one and punch to tick or untick it.
+- **Confirm** only works with exactly the right number ticked.
+- **Skip** picks at random. In a vote, it votes for nobody.
+- If time runs out, a full set of ticks counts as your choice, even without confirming. Anything else counts as a skip.
 - Punching in a booth never counts as a tap or a handshake.
 - At Night there are no menus. Abilities use [hotbar slots](#activating-abilities), and reporting happens at the body.
 
@@ -97,9 +100,9 @@ Trust decides how NPCs vote, and who controls their abilities.
 - Coins earn extra trust. See [Coins](#coins).
 
 **Giving trust**
-- In Daybreak, each human gives all of their trust to **one** NPC they shook hands with that Night. They must choose before Daybreak ends.
+- In Daybreak, each human gives all of their trust to **one** NPC they shook hands with that Night. If they skip or run out of time, it goes to a random one.
 - It takes effect right away, so it counts for that night's vote. **(default)**
-- If you don't choose, or didn't shake hands with an NPC, you lose that trust.
+- If you didn't shake hands with an NPC, you lose that trust.
 - Ghosts and killers can befriend NPCs too.
 - If an NPC dies, all trust with it is lost.
 
@@ -297,7 +300,7 @@ Check the win conditions after every death and banishment.
 ## 15. Order of resolution
 At the end of Night:
 1. Resolve pending Poison Taps, and clear unused Curses.
-2. Collect Handshake choose picks, including picks for controlled NPCs. A player's unfinished picks count as no choice. NPCs without picks choose at random.
+2. Collect Handshake choose picks, including picks for controlled NPCs. Anyone who skipped or ran out of time gets random picks, and so do NPCs without picks.
 3. Record who used an ability, including this phase's picks.
 4. Work out each information role's true answer. For NPC killers, pick yes or no at random instead.
 5. Flip the answer if that character is corrupted.
@@ -334,7 +337,7 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 - **NPC skins:** the mannequin `profile` can point to a resource pack texture. Bedrock players through Geyser probably won't see those; skins hosted on Mojang's servers are more likely to work.
 - **Mimic:** a datapack can't change a player's skin. Make the killer invisible without particles, hide their name tag, turn off the locator bar, and keep a mannequin with the copied player's `profile` on top of them. Untested, especially its smoothness and how it looks on Bedrock.
 - **Chest tasks:** check where items end up, not clicks, because tapping an item on Bedrock touch controls may only select it. Datapacks can't stop a chest from being closed.
-- **Choice booths:** build the booths far away and spaced apart, so the map doesn't need them. A datapack can't show an entity to only one player, which is why choices need private booths. The booth mannequins aren't tagged as characters, so punching them isn't a tap. Not built or tested yet.
+- **Choice booths:** build the booths far away and spaced apart, so the map doesn't need them. A datapack can't show an entity to only one player, which is why choices need private booths. The booth mannequins aren't tagged as characters, so punching them isn't a tap. Built, but not tried in game yet. See [booths](specs/booths.md).
 - **Dialog tasks and menus:** these are the fallback if booths don't work. Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone. A chest screen is the only way to get a grid on Bedrock without a resource pack.
 - **Test early on Bedrock:** punch detection, Mimic, and particles shown to specific players.
 

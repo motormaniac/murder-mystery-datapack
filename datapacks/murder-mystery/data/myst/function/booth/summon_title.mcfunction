@@ -1,0 +1,2 @@
+# Called where the player stands in their booth. Takes the question, how many to pick, what skipping does, and where the text goes.
+$summon minecraft:text_display ~ ~$(y) ~$(z) {Tags:["myst.booth_part","myst.new","myst.booth_title"],billboard:"center",line_width:300,transformation:{translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:[{text:"$(title)",bold:true},{text:"\nAim at a character and punch to tick or untick them.\nTick exactly $(picks), then punch Confirm. $(help)",bold:false}]}

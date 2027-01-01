@@ -14,6 +14,32 @@ scoreboard objectives add myst.reply_at dummy
 # Game time when a player's last actionbar message can be replaced by their slot display.
 scoreboard objectives add myst.message_until dummy
 
+# Choices
+## The round a pick was made in. Held by fake players named ".{question}_{chooser id}_{choice id}".
+scoreboard objectives add myst.picked_on dummy
+## The current round. Starts at 0 in a new world, and is never reset by reloading.
+scoreboard players add .round myst.global 0
+
+# Booths
+## Which booth a player, or something in a booth, belongs to.
+scoreboard objectives add myst.booth dummy
+## Which time the booths were open when a player entered. It goes up when they close, so players who were offline can be moved out.
+scoreboard objectives add myst.booth_session dummy
+scoreboard players add #booth_session myst 0
+## Game time when a player runs out of time, and when their next click counts.
+scoreboard objectives add myst.booth_end dummy
+scoreboard objectives add myst.click_ready dummy
+## The question a player is answering, how many picks it needs, and 1 if skipping it picks at random.
+scoreboard objectives add myst.question dummy
+scoreboard objectives add myst.picks_needed dummy
+scoreboard objectives add myst.skip_random dummy
+## ID of the character a player is choosing for.
+scoreboard objectives add myst.chooser dummy
+## Connects each choice or button to its text.
+scoreboard objectives add myst.booth_slot dummy
+## Which question a player is on in the booth test.
+scoreboard objectives add myst.test_step dummy
+
 # Slot test
 ## Selected hotbar slot, from 0 to 8, and the game time when they moved to it.
 scoreboard objectives add myst.slot dummy
@@ -96,3 +122,27 @@ scoreboard players set .test_picks myst.global 3
 scoreboard players set .menu_layout myst.global 1
 ## How many columns the grid menu has. Bedrock ignores this.
 scoreboard players set .menu_columns myst.global 3
+## How many booths to build, and the distance between them (in blocks). Booths are 17 blocks wide. Only used when building.
+scoreboard players set .booth_count myst.global 8
+scoreboard players set .booth_spacing myst.global 40
+## How long a player has in a booth, for all of their questions together (in ticks)
+scoreboard players set .booth_time myst.global 600
+## How many choices fit in a row, and the distance between them (in tenths of a block)
+scoreboard players set .booth_columns myst.global 5
+scoreboard players set .booth_column_gap myst.global 20
+## How far away the first row is, and how much farther and higher each next one is (in tenths of a block)
+scoreboard players set .booth_row_distance myst.global 60
+scoreboard players set .booth_row_gap myst.global 20
+scoreboard players set .booth_row_height myst.global 30
+## How far away the Confirm and Skip buttons are (in tenths of a block)
+scoreboard players set .booth_button_distance myst.global 40
+## How high the instructions float above the last row's feet (in tenths of a block)
+scoreboard players set .booth_title_height myst.global 29
+## How far a player can aim in a booth (in quarter blocks)
+scoreboard players set .booth_aim_steps myst.global 60
+## How long after a click in a booth before another one counts (in ticks)
+scoreboard players set .booth_click_gap myst.global 5
+## How far a player can move in a booth before being pulled back (in tenths of a block)
+scoreboard players set .booth_leash myst.global 13
+## How often the particles and actionbar in a booth update (in ticks)
+scoreboard players set .booth_refresh myst.global 5

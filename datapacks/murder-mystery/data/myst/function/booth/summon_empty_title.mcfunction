@@ -1,0 +1,2 @@
+# Called where the player stands in their booth, when there aren't enough characters to choose from. Takes the question and where the text goes.
+$summon minecraft:text_display ~ ~$(y) ~$(z) {Tags:["myst.booth_part","myst.new","myst.booth_title"],billboard:"center",line_width:300,transformation:{translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:[{text:"$(title)",bold:true},{text:"\nThere aren't enough characters to choose from.\nPunch Confirm to continue.",bold:false}]}
