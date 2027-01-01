@@ -9,17 +9,17 @@ Last updated: 2026-12-31.
 - **(disputed)**: sources disagree. The version written here is our pick, and the others are under [Disputed rules](#disputed-rules).
 - **(default)**: no source we read states it. Filled in so the rules are complete, so change it freely.
 
-The two Buckshot Roulette wikis (Fandom and wiki.gg) block automated reading, so this comes from Wikipedia and game guides. Check the disputed rules and defaults against the game or the wiki.
+The two Buckshot Roulette wikis (Fandom and wiki.gg) block automated reading, so this follows Wikipedia, with game guides filling in what it leaves out, such as what the items do. Check the disputed rules and defaults against the game or the wiki.
 
 ## Setup
-- Two sides: the player and the Dealer. Each has charges, which are their health.
+- Two sides: the player and the Dealer. Each has charges, which are their health. With none left you're still alive, but the next hit kills you.
 - A game is three rounds. Win all three to win the game.
 
-| Round | Charges each (disputed) | Items dealt per load (disputed) |
-| --- | --- | --- |
-| 1 | 2 | None |
-| 2 | 4 | 2 |
-| 3 | 5 | 4 |
+| Round | Charges each | Hits to die | Items dealt per load (disputed) |
+| --- | --- | --- | --- |
+| 1 | 1 | 2 | None |
+| 2 | 3 | 4 | 2 |
+| 3 | 4 | 5 | 4 |
 
 - Each side can hold up to 8 items. Items that don't fit are lost (default).
 
@@ -40,9 +40,10 @@ When the shotgun is empty and nobody has lost, load again. Charges and unused it
 | At your opponent | They lose 1 charge, and your turn ends | Your turn ends |
 | At yourself | You lose 1 charge, and your turn ends | You take another turn |
 
-- A side with no charges left loses the round.
-- **Losing (disputed):** in rounds 1 and 2 the player can come back and try again. Losing round 3 restarts that round.
-- **Sudden death, round 3:** once a side's last charges are reached, its defibrillator is cut. Cigarettes stop working for it, and the next hit kills it.
+- A side that's hit with no charges left is killed and loses the round.
+- **Dying in rounds 1 and 2:** either side can respawn, with no limit. If the player dies, they replay the round (default). If the Dealer dies, the next round starts (default).
+- **Dying in round 3:** the player restarts the round from the beginning. If the Dealer dies, the player wins the game.
+- **Sudden death, round 3:** once a side has no charges left, its defibrillator's wires are cut. Cigarettes stop working for it, so it can't recover before the next hit kills it.
 
 ## Items
 | Item | Effect |
@@ -72,12 +73,12 @@ Hand Saws don't stack, and Handcuffs can't be used on someone already cuffed (de
 ## Double or Nothing
 - Unlocked by beating the Dealer, then taking the pills in the bathroom.
 - Charges, items and shells are random. All nine single-player items are used.
-- After every three rounds, leave with your winnings or keep playing to double them. Losing forfeits them.
+- After every three rounds, leave with your winnings or play three more to double them. This repeats until you lose. Then you restart completely, or leave with cash equal to your points (disputed).
 - The first win pays up to $70,000, less the longer it took.
 
 ## Multiplayer
 - Up to 4 players, taking turns in a circle. You can shoot anyone at the table (default).
-- A player with no charges is out. The last one standing wins (default).
+- A player who is killed is out. The last one standing wins (default).
 - The host can change the charges, shells, item counts and allowed items.
 
 ## The Dealer
@@ -88,9 +89,8 @@ He follows the same shooting rules and uses items too. No source explains how he
 ## Disputed rules
 | Rule | Other versions |
 | --- | --- |
-| Charges | Wikipedia: 1, 3 and 4. Freedom251: 2–4 in a standard round |
-| Items per load | Freedom251: 2–5 |
-| Losing a round | Wikipedia says you can respawn without limit in rounds 1 and 2, but also that running out of charges loses the round |
+| Items per load | Wikipedia has the same numbers, but says they're dealt before every turn. The guides say before every load. Freedom251: 2–5 items |
+| Losing Double or Nothing | Casino.org: you leave with nothing |
 | Beer | The Escapist implies the shell isn't revealed |
 | Burner Phone | Freedom251: any later shell. The Escapist and Casino.org: any random shell |
 | Expired Medicine | The Escapist: 40% to gain 2, 60% to lose 1 |
