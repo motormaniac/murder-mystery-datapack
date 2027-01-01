@@ -1,4 +1,4 @@
-# Called every tick. Runs each step of the booth test at a set time. Mannequins stand in for players.
+# Called every tick. Runs each step of the booth test, then the head test, at a set time. Mannequins stand in for players.
 scoreboard objectives add mtest dummy
 scoreboard players add .time mtest 1
 execute if score .time mtest matches 1 run function mtest:booth/build
@@ -40,4 +40,9 @@ execute if score .time mtest matches 187 run function mtest:booth/check_leash
 execute if score .time mtest matches 190 run function mtest:booth/close
 execute if score .time mtest matches 193 run function mtest:booth/check_close
 execute if score .time mtest matches 195 run function mtest:booth/check_choice
-execute if score .time mtest matches 200 run say DONE
+# The head test, once the booth test is finished with the characters.
+execute if score .time mtest matches 200 run function myst:test/outfit/heads
+execute if score .time mtest matches 203 run function mtest:outfit/check_heads
+execute if score .time mtest matches 205 run function myst:test/outfit/stop
+execute if score .time mtest matches 207 run function mtest:outfit/check_stop
+execute if score .time mtest matches 210 run say DONE
