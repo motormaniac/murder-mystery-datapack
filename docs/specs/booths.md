@@ -2,7 +2,7 @@
 
 How [choice booths](../GAME.md#choice-booths) work, and how to test them on their own.
 
-Status: built, and the logic passes its GameTest tests. The first version was tried in game. Phones were hard to aim with, and characters were too far away, so the layout and click detection changed. The new version hasn't been tried in game yet.
+Status: built, and the logic passes its GameTest tests. The first version was tried in game. Phones were hard to aim with, and characters were too far away, so the layout and click detection changed, and heads replaced full bodies. The new version hasn't been tried in game yet.
 
 ## What booths do
 A booth asks one player to pick exactly N characters. It knows nothing about trust, roles or votes. Those systems tag who can be picked, then read the picks.
@@ -17,7 +17,8 @@ A booth asks one player to pick exactly N characters. It knows nothing about tru
 A player can answer several questions in a row without leaving the booth.
 
 ## For the player
-- Copies of the characters stand in rows, up to 5 in each. Each has a checkbox above its name. Skip is on the left and Confirm is on the right.
+- Each character is shown as their player head, in a grid of 5 columns and 3 rows, 3 blocks away. Each has a checkbox and name above it.
+- The instructions and buttons are above the grid. Skip is on the left and Confirm is on the right.
 - Punch or tap one to tick or untick it. Whatever is in the middle of your screen is highlighted.
 - Ticked characters turn green and get green particles that only you can see.
 - **Confirm** only works with exactly the right number ticked. Otherwise you get an error and keep your picks.
@@ -39,32 +40,36 @@ function myst:booth/ask {question:2,picks:3,skip:"random",title:"Are any of thes
 To pick for an NPC they control, set the player's `myst.chooser` to the NPC's ID first. NPCs choosing for themselves skip booths: tag the options, run `choice/random`, then `choice/save`.
 
 ## Decisions
-- **Each choice has its own click box near the player.** It's an invisible interaction entity on the line from their eyes to the character, shrunk to match, so it covers the character on screen. This way, phones can tap a character directly, however far away it stands.
+- **Each choice has its own click box near the player.** It's an invisible interaction entity on the line from their eyes to the character, shrunk to match, so it covers the head on screen. This way, phones can tap a head directly, even if it's out of reach.
   - Phones can only tap things within about 3 blocks. The `entity_interaction_range` attribute doesn't change that, which we confirmed in game.
   - The first version had one big box and used a ray from the eyes to find the target. Phones have no crosshair, so it was hard to aim.
 - **The ray is only for highlighting.** It goes through the same boxes, so on Java the highlight always matches what you'd click.
 - **Right-clicking works too**, because phones don't always send a punch. Clicks less than 5 ticks apart count as one, so holding the button doesn't flicker the checkbox.
 - **Particles instead of glowing.** Other booths could see glowing through walls.
 - **Names have `>` `<` around them when aimed at**, as well as a blue background, in case a device doesn't show one of them.
-- **Copies aren't tagged `myst.character`**, so taps, NPCs and living counts ignore them.
+- **Heads are placed blocks, not armor stands.** According to Geyser's code, phones show a head on an armor stand with the default skin, so everyone would look the same. Head blocks keep their skin.
+  - This assumes every character has a different head. It uses the head they're wearing, or their own skin if they aren't wearing one.
+  - Geyser hides custom heads if `max-visible-custom-skulls` is 0 in its config.
+- **Choices aren't tagged `myst.character`**, so taps, NPCs and living counts ignore them.
 - **Players can't walk.** The boxes only line up from one spot, so low barriers hold them, and they're pulled back if they move more than 0.1 blocks.
 - **Disconnecting is safe.** A player who rejoins continues, or is moved out if the booths have closed.
   - While they're offline their timer doesn't run, so whatever closes the booths shouldn't wait for them.
 
 ## Limits
-- 8 booths and 15 choices each. `.booth_count` changes the first. More choices would need taller rooms.
+- 15 booths and 15 choices each. Extra characters aren't shown.
 - Booths can't be built twice. Run `booth/remove` first to move them or change their settings.
 
 ## Testing
 **Automated:** `tests/run.sh` runs the real booth code, with mannequins standing in for players.
 
-**In game:** spawn up to 10 NPCs, then run `/function myst:test/booth/start`. It builds booths in the sky if there are none, asks three questions, and shows your picks in chat. `/function myst:test/booth/stop` ends it early, and `/function myst:booth/remove` deletes the booths.
+**In game:** spawn up to 14 NPCs, then run `/function myst:test/booth/start`. NPCs without a head get a different one each until the test ends. It builds booths in the sky if there are none, asks three questions, and shows your picks in chat. `/function myst:test/booth/stop` ends it early, and `/function myst:booth/remove` deletes the booths.
 
 Check all of this on Java and a phone:
 
 | Do this | Pass | Fail |
 | --- | --- | --- |
 | Enter the booth | You arrive quickly, facing the choices | A long loading screen, or you're stuck or facing a wall |
+| Look at the heads, especially on the phone | Each one is different, and faces you | They look the same, are missing, or face away |
 | Look around | Every name and the instructions are readable | Text overlaps, is cut off or too small |
 | On Java, aim at each character | The right one is highlighted, without delay | The wrong one, or nothing |
 | Punch and right-click to tick and untick | Each click changes it once | Missed or double clicks |

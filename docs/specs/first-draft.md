@@ -154,8 +154,8 @@ In the walking test, an NPC stands still until it has tapped back, which looked 
 ### Booths
 Players make every choice in a private booth, away from other people. This is a summary of the [booth plan](booths.md).
 1. Build a small closed room for each player, far from the map and spaced apart, so neighbors can't be seen or heard.
-2. Fill it with one mannequin per choice, in that character's armor and with their name. They aren't tagged `myst.character`, so the tap system ignores them.
-3. Punching or tapping a mannequin ticks or unticks it.
+2. Fill a grid with each choice's player head and name. They aren't tagged `myst.character`, so the tap system ignores them.
+3. Punching or tapping a head ticks or unticks it.
 4. Confirm needs exactly the right number, and Skip picks at random. When time runs out, a full set counts and anything else is a skip.
 5. Move the player back, then clear the booth.
 

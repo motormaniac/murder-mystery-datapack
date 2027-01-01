@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Murder Mystery",
+    "description": "Murder Mystery",
+    "uuid": "4e344f28-8eef-47da-8a4d-766c28758a02",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "14eced50-e5f5-4f71-971d-d3c61aa3aa63",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
