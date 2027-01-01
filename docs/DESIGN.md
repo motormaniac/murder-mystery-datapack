@@ -38,10 +38,9 @@ Punching a character is a **tap**. If they tap back within 3 seconds, it's a **h
 ### Status
 | Part | Tested |
 | --- | --- |
-| Punching a player | The first version was playtested, but detection has changed since |
-| Punching an NPC | Not yet |
+| Punching a player or an NPC | Works in game |
 | IDs, cooldowns and NPCs tapping back | Scores and tags tested on a server |
-| Bedrock players through Geyser | Not yet |
+| Bedrock players through Geyser | Works in game |
 
 ### What happens on a tap
 1. **Detect the punch.** An advancement runs `handshake/punch` as the player who punched. It finds the character with `HurtTime:10` who was attacked by this player, then tags the two `myst.tapper` and `myst.tapped`.

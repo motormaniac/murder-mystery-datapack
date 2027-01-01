@@ -2,7 +2,7 @@
 
 Tests to run in game before building on each system. See the [plan](specs/first-draft.md) for why each one matters.
 
-**Status:** tests 1, 2 and 5 work in game. In test 5, NPCs moved with Motion are smooth on Java and Bedrock, and handle stairs well. Tests 3 and 4 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft.
+**Status:** tests 1, 2 and 5 work in game. In test 5, NPCs moved with Motion are smooth on Java and Bedrock, and handle stairs well. Tests 3 and 4 are ready to play. Test 6 isn't written yet, so its pass and fail list is a draft. Test 7 is ready to play, and is the only one that needs resource packs.
 
 ## Setup
 You need admin permissions and two players, ideally one on Java and one on a phone.

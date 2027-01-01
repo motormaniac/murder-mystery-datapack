@@ -2,7 +2,7 @@
 
 How to build [Phase 1](../GAME.md#phase-1-mvp). GAME.md owns the rules, and this file only covers the code.
 
-Status: a proposal. Nothing here is built except taps, handshakes, and NPCs that tap back. Choices still to make are under [Open decisions](#open-decisions). Commands nobody has tried are under [Test first](#test-first).
+Status: a proposal. Nothing here is built except taps, handshakes, NPCs that tap back, and [choice booths](booths.md). Choices still to make are under [Open decisions](#open-decisions). Commands nobody has tried are under [Test first](#test-first).
 
 ## Main ideas
 - **One state at a time.** `.state myst.global` holds the current game state. Each state has an `enter` and a `tick` function, and only the current one ticks.
@@ -197,13 +197,14 @@ A script runs Minecraft's GameTest runner, which loads the pack in a temporary w
 - **Only in game:** punches, slots, booths, ghosts, how things look, and anything on Bedrock.
 
 ## Test first
-These could change the plan, so each gets a small separate test before the real system is built. No test uses a resource pack.
+These could change the plan, so each gets a small separate test before the real system is built. Only the hidden items test uses resource packs.
 
 | Session | Test | Check | Written |
 | --- | --- | --- | --- |
 | 1 | **Taps** | Java, Bedrock and NPCs can all tap and be tapped, and every punch counts once | Yes |
 | 1 | **Outfits** | Invisible characters in colored armor, floating names, and a sleeping body | Yes |
 | 2 | **Slots** | Arming, the actionbar text, and telling a knife hit from a tap | Yes |
+| 2 | **Hidden items** | Items that show in the hotbar but not in the hand, on Java and Bedrock. Only needed if slots don't feel good. | Yes |
 | 2 | **Menus** | A menu lists changing names and returns the right one | Yes |
 | 2 | **Booths** | Aiming and punching to pick, the buttons, and moving in and out | [Yes](booths.md#testing) |
 | 3 | **NPC walking** | Waypoints, a doorway, stairs, and whether it looks right | Yes |
