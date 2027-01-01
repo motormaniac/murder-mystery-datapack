@@ -1,0 +1,31 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:paper": [
+      {
+        "type": "definition",
+        "model": "myst:test/poison",
+        "bedrock_identifier": "myst:test_poison",
+        "bedrock_options": {
+          "icon": "myst.test_poison"
+        }
+      },
+      {
+        "type": "definition",
+        "model": "myst:test/mimic",
+        "bedrock_identifier": "myst:test_mimic",
+        "bedrock_options": {
+          "icon": "myst.test_mimic"
+        }
+      },
+      {
+        "type": "definition",
+        "model": "myst:test/aura",
+        "bedrock_identifier": "myst:test_aura",
+        "bedrock_options": {
+          "icon": "myst.test_aura"
+        }
+      }
+    ]
+  }
+}

@@ -448,7 +448,7 @@ The actionbar shows what each slot does, and only that player sees it. Start wit
 - The actionbar fades, so it has to be resent. It also holds one message at a time, so the [handshake messages](DESIGN.md#handshakes) share the line with the slots. **(default)**
 
 #### Option: hidden items
-Items show an icon in the hotbar but nothing in the hand. To try it on Java, run `/function myst:test/hidden_hotbar` on the `hidden-hotbar-test` branch. The function loads, but nobody has checked how it looks in game.
+Items show an icon in the hotbar but nothing in the hand. The packs for Java and Bedrock are built, but nobody has checked how they look in game. See the [hidden items test](TESTING.md#7-hidden-items).
 
 - **How it works:** the item's model uses `display_context` to pick an icon for the hotbar and `minecraft:empty` for the hand.
 - **Same base item:** every hidden item is paper underneath. If something fails on Bedrock, others see identical paper instead of a secret.
@@ -459,7 +459,9 @@ Items show an icon in the hotbar but nothing in the hand. To try it on Java, run
 **On Bedrock,** Geyser doesn't convert Java resource packs. It needs:
 1. A Bedrock pack with the icons, in Geyser's `packs` folder.
 2. [Mappings](https://geysermc.org/wiki/geyser/custom-items) from each Java model to a Bedrock item, in its `custom_mappings` folder.
-3. An [attachable](https://wiki.bedrock.dev/items/attachables) for each item, with an empty model, to hide it in the hand. We found nothing confirming that an empty one works.
+3. An [attachable](https://wiki.bedrock.dev/items/attachables) for each item, with an empty model, to hide it in the hand. We found nothing confirming that an empty one works, so the test checks it.
+
+All three are in `geyser/`. See the [README](../README.md#bedrock-pack) for installing them and adding an item.
 
 - Without mappings, Bedrock players see identical paper with different names. That's safe, but ugly.
 - **Don't use [Rainbow](https://geysermc.org/wiki/other/rainbow)'s output as is.** It makes the pack and mappings automatically, but keeps only the hotbar icon, so Bedrock players would probably see the real item in people's hands.

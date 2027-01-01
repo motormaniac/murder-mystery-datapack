@@ -179,5 +179,34 @@ The logic is checked in GameTest. In game, check how it looks.
 
 **If it fails:** have NPCs think less often, or only shake hands at waypoints.
 
+## 7. Hidden items
+**Set up**
+1. On Java, use the `0-base` resource pack.
+2. For the phone, install the [Bedrock pack](../README.md#bedrock-pack) and accept it when joining.
+3. `/function myst:test/hidden_items/start`. It replaces slots 1 to 5 for every player. Run it again if someone joins.
+
+**Clean up:** `/function myst:test/hidden_items/stop`
+
+| Slot | What it is |
+| --- | --- |
+| 1 | Poison Tap: a spider eye icon, hidden in the hand |
+| 2 | Mimic: an eye of ender icon, hidden in the hand |
+| 3 | Death Aura: a blaze powder icon, hidden in the hand |
+| 4 | Ordinary paper, to check that held items normally show |
+| 5 | Nothing, to compare with a real empty hand |
+
+Check everything on both Java and the phone, with each one watching the other.
+
+| Do this | Pass | Fail |
+| --- | --- | --- |
+| Look at your hotbar | Three different icons, then paper | Paper in slots 1 to 3, or a missing texture |
+| Hold slots 1 to 3 and look at your own hand | No item, in first and third person | An item or a missing texture shows |
+| Watch the other player hold slots 1 to 3 | No item | Anything shows |
+| Watch them switch between slots 3 and 5 | You can't tell which one they're on | Their arm moves or sits differently. Every slot then needs a filler item. |
+| Watch them punch and right-click with slots 1 to 3 | The same as with an empty hand | Anything gives it away |
+| Drop one of the items | Note what shows. Dropping will be blocked in the real game. | |
+
+**If it fails:** keep using [slots](#3-slots), which need no packs.
+
 ## Reporting a failure
 Note the test, the step, Java or Bedrock, what happened, and whether it happens every time.
