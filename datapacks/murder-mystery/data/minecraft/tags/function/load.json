@@ -1,1 +1,1 @@
-{ "values": ["myst:load"] }
+{ "values": ["myst:load", "buckshot:load"] }
