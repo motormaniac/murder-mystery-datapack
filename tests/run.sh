@@ -10,8 +10,8 @@ JAVA="${JAVA:-$(ls -d "$APPDATA"/ModrinthApp/meta/java_versions/zulu25*/bin/java
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-# Run next to the jar, so it can reuse the libraries it unpacked.
-cd "$(dirname "$SERVER_JAR")" || exit 1
+jar_dir="$(cd "$(dirname "$SERVER_JAR")" && (pwd -W 2>/dev/null || pwd))" || exit 1
+jar="$jar_dir/$(basename "$SERVER_JAR")"
 
 # Takes the datapack, the folder in tests/ with its tests, and their namespace.
 run_pack() {
@@ -19,7 +19,9 @@ run_pack() {
   mkdir -p "$dir/packs"
   cp -r "$repo/datapacks/$1" "$dir/packs/$1"
   cp -r "$repo/tests/$2" "$dir/packs/$1-tests"
-  "$JAVA" -DbundlerMainClass=net.minecraft.gametest.Main -jar "$(basename "$SERVER_JAR")" \
+  # Run each in its own folder, so they don't share a log file. Reuse the libraries unpacked next to the jar.
+  cd "$dir" || return 1
+  "$JAVA" -DbundlerMainClass=net.minecraft.gametest.Main -DbundlerRepoDir="$jar_dir" -jar "$jar" \
     --packs "$dir/packs" --universe "$dir/world" --tests "$3:*" > "$dir/log.txt" 2>&1
 
   echo "== $1"

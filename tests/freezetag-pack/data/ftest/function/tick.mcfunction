@@ -4,6 +4,14 @@ scoreboard players add .time ftest 1
 execute if score .time ftest matches 1 run forceload add 0 0
 execute if score .time ftest matches 20 run function ftest:spawn
 execute if score .time ftest matches 22 run function ftest:check_start
+# Placed blocks break after a while, but arena wool next to them stays.
+execute if score .time ftest matches 23 run function ftest:place_blocks
+execute if score .time ftest matches 23 run function ftest:set_breaks_in {ticks:201}
+execute if score .time ftest matches 26 run function ftest:check_blocks {block:"yellow_wool",count:2,name:"blocks turn yellow"}
+execute if score .time ftest matches 26 run function ftest:set_breaks_in {ticks:101}
+execute if score .time ftest matches 29 run function ftest:check_blocks {block:"red_wool",count:2,name:"blocks turn red"}
+execute if score .time ftest matches 29 run function ftest:set_breaks_in {ticks:3}
+execute if score .time ftest matches 34 run function ftest:check_blocks {block:"air",count:0,name:"blocks break without dropping anything, and arena wool stays"}
 # Each tap is more than 10 ticks after the last, since a mannequin can't be hurt again sooner.
 execute if score .time ftest matches 25 run function ftest:tap {from:"b",to:"a"}
 execute if score .time ftest matches 25 run function ftest:check_free {name:"hiders can't freeze hiders"}
@@ -37,8 +45,10 @@ execute if score .time ftest matches 140 run function ftest:tap {from:"s",to:"c"
 execute if score .time ftest matches 143 run function ftest:check_win
 execute if score .time ftest matches 160 run function ftest:tap {from:"s",to:"c"}
 execute if score .time ftest matches 160 run function ftest:check_paused
+execute if score .time ftest matches 200 run function ftest:place_blocks
 execute if score .time ftest matches 237 run function ftest:check_waiting
 execute if score .time ftest matches 245 run function ftest:check_new_round {seekers:1,hiders:3,name:"a new round has 1 different seeker, and nobody is frozen"}
+execute if score .time ftest matches 245 run function ftest:check_blocks {block:"air",count:0,name:"a new round clears placed blocks"}
 # The timer waits during a countdown, and starts over each round.
 execute if score .time ftest matches 245 run function ftest:check_timer {range:"90..100",name:"the powerup timer starts over in a new round"}
 execute if score .time ftest matches 246 run scoreboard players set .next_powerup freeze.global 2
@@ -49,6 +59,10 @@ execute if score .time ftest matches 250 run function ftest:freeze_all
 execute if score .time ftest matches 355 run function ftest:check_new_round {seekers:2,hiders:2,name:"a new round keeps the number of seekers, and picks different ones"}
 # Stop during a countdown.
 execute if score .time ftest matches 360 run function ftest:freeze_all
+execute if score .time ftest matches 356 run function ftest:place_blocks
+execute if score .time ftest matches 358 run setblock 8 101 8 stone
+execute if score .time ftest matches 361 run function ftest:check_broken_early
 execute if score .time ftest matches 365 run function freeze:stop
 execute if score .time ftest matches 367 run function ftest:check_stop
+execute if score .time ftest matches 368 run function ftest:check_blocks {block:"air",count:0,name:"stopping clears placed blocks"}
 execute if score .time ftest matches 370 run say DONE

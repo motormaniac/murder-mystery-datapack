@@ -1,7 +1,11 @@
 # Called by the server every tick.
 # Clean up players who were offline when their round ended.
 execute as @e[tag=freeze.player] unless score @s freeze.session = .session freeze.global run function freeze:player/leave
+# Clear blocks placed in earlier rounds.
+execute as @e[type=minecraft:marker,tag=freeze.block] unless score @s freeze.session = .session freeze.global at @s run function freeze:block/remove
 execute unless score .running freeze.global matches 1 run return 0
+
+execute as @e[type=minecraft:marker,tag=freeze.block] at @s run function freeze:block/tick
 
 execute as @a[tag=!freeze.player] run function freeze:player/join
 
