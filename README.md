@@ -5,6 +5,7 @@ Minecraft 26.3 datapack and resource pack, deployed with [Git Pack Manager](http
 ## Structure
 - `datapacks/murder-mystery/`: the datapack. Functions go in `data/myst/function/`.
 - `resourcepacks/0-base/`: the base resource pack. Every resource pack folder needs a number prefix (`10-name`); lower numbers override higher ones.
+- `geyser/`: the [Bedrock pack](#bedrock-pack) and item mappings for Geyser. It's outside `resourcepacks/` because Git Pack Manager only handles Java packs.
 
 Test that it loaded with `/function myst:hello_world`.
 
@@ -29,6 +30,25 @@ These steps were tested on UltraServers.
     - **Content type**: either option works, because Git Pack Manager doesn't read the payload.
     - **SSL verification**: leave it enabled (not tested with it disabled).
 3. Push a commit to test it. GitHub shows the server's response under **Recent Deliveries** in the webhook's settings.
+
+## Bedrock pack
+Geyser doesn't convert Java packs, and Git Pack Manager doesn't install this one, so copy it to the server by hand.
+
+### Install
+1. Run `build-bedrock.bat` to make `build/murder-mystery.mcpack`.
+2. Copy it to the `packs` folder in Geyser's config folder.
+3. Copy `geyser/custom_mappings/murder-mystery.json` to the `custom_mappings` folder in the same place.
+4. In Geyser's config, set `enable-custom-content` to `true`.
+5. Restart the server.
+
+After changing the pack, raise both `version` numbers in `geyser/pack/manifest.json`, or phones may keep using their old copy.
+
+### Add a hidden item
+Copy one of the test items in each of these places:
+1. `resourcepacks/0-base/assets/myst/items/`: the Java model. Its path is the item's `item_model`.
+2. `geyser/custom_mappings/murder-mystery.json`: connects that model to a Bedrock item and icon.
+3. `geyser/pack/textures/item_texture.json`: the image for the icon.
+4. `geyser/pack/attachables/`: hides the Bedrock item in the hand.
 
 ## Single player testing
 Create a world in the Murder Mystery Modrinth profile, then run `link.bat "World Name"` from this folder. It links the packs into the game, so edits here only need `/reload` (datapack) or F3+T (resource pack). The links must not already exist.
