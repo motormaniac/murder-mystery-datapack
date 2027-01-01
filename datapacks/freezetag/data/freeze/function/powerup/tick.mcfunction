@@ -2,4 +2,5 @@
 scoreboard players remove .next_powerup freeze.global 1
 execute if score .next_powerup freeze.global matches 1.. run return 0
 scoreboard players operation .next_powerup freeze.global = .powerup_gap freeze.global
-execute as @a[tag=freeze.player] at @s run function freeze:powerup/give
+execute store result storage freeze:powerup fuse int 1 run scoreboard players get .creeper_fuse freeze.global
+execute as @a[tag=freeze.player] run function freeze:powerup/give

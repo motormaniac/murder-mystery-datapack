@@ -2,6 +2,6 @@
   "type": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "minecraft:effects": { "minecraft:slowness": { "amplifier": { "min": 255 } } }
+    "minecraft:effects": { "minecraft:slowness": { "amplifier": { "min": 255 }, "duration": -1 } }
   }
 }

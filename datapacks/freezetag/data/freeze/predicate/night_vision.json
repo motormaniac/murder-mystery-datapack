@@ -2,6 +2,6 @@
   "type": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "minecraft:effects": { "minecraft:night_vision": {} }
+    "minecraft:effects": { "minecraft:night_vision": { "duration": -1 } }
   }
 }

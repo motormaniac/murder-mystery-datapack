@@ -2,6 +2,6 @@
   "type": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "minecraft:effects": { "minecraft:resistance": { "amplifier": { "min": 4 } } }
+    "minecraft:effects": { "minecraft:resistance": { "amplifier": { "min": 4 }, "duration": -1 } }
   }
 }

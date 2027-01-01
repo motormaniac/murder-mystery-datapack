@@ -5,13 +5,10 @@ execute unless score .running freeze.global matches 1 run return 0
 
 execute as @a[tag=!freeze.player] run function freeze:player/join
 
-# Dying or drinking milk removes effects, so keep checking for them.
+# Dying or drinking milk removes effects, and potions can give ones that run out, so keep checking for infinite ones.
 execute as @e[tag=freeze.player] unless predicate freeze:protected run effect give @s minecraft:resistance infinite 4 true
 execute as @e[tag=freeze.player] unless predicate freeze:night_vision run effect give @s minecraft:night_vision infinite 0 true
 execute as @e[tag=freeze.player] unless predicate freeze:saturation run effect give @s minecraft:saturation infinite 0 true
-# Only seekers are invisible, including when teams change. Their particles are the only ones left on, so they can be spotted.
-execute as @e[tag=freeze.player,team=freeze.seeker] unless predicate freeze:invisible run effect give @s minecraft:invisibility infinite 0
-execute as @e[tag=freeze.player,team=!freeze.seeker,predicate=freeze:invisible] run effect clear @s minecraft:invisibility
 execute as @e[tag=freeze.frozen] unless predicate freeze:held run function freeze:hider/hold
 # A frozen hider can be moved to the seekers with /team.
 execute as @e[tag=freeze.frozen,team=!freeze.hider] run function freeze:hider/release

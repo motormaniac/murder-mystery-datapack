@@ -28,4 +28,6 @@ scoreboard players set .safe_time freeze.global 40
 ## How long after the seekers win the next round starts (in ticks)
 scoreboard players set .win_delay freeze.global 100
 ## How often everyone gets a random powerup (in ticks)
-scoreboard players set .powerup_gap freeze.global 400
+scoreboard players set .powerup_gap freeze.global 100
+## How long after spawning a creeper explodes (in ticks)
+scoreboard players set .creeper_fuse freeze.global 10

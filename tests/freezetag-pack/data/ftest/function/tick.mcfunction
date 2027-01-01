@@ -27,9 +27,9 @@ execute if score .time ftest matches 136 run function ftest:tap {from:"s",to:"a"
 execute if score .time ftest matches 136 run function ftest:check_frozen {name:"an unfrozen hider can be frozen again later"}
 execute if score .time ftest matches 138 run function ftest:check_refill
 execute if score .time ftest matches 138 run function ftest:check_powerups
-execute if score .time ftest matches 138 run function ftest:check_timer {range:"270..290",name:"powerups are 20 seconds apart"}
+execute if score .time ftest matches 138 run function ftest:check_timer {range:"75..90",name:"powerups are 5 seconds apart"}
 execute if score .time ftest matches 142 run function ftest:check_lit
-execute if score .time ftest matches 180 run function ftest:check_exploded
+execute if score .time ftest matches 151 run function ftest:check_exploded
 # Freeze everyone else too, so the seeker wins. The next round starts 100 ticks later.
 execute if score .time ftest matches 139 run function ftest:check_no_win
 execute if score .time ftest matches 140 run function ftest:tap {from:"s",to:"b"}
@@ -40,9 +40,9 @@ execute if score .time ftest matches 160 run function ftest:check_paused
 execute if score .time ftest matches 237 run function ftest:check_waiting
 execute if score .time ftest matches 245 run function ftest:check_new_round {seekers:1,hiders:3,name:"a new round has 1 different seeker, and nobody is frozen"}
 # The timer waits during a countdown, and starts over each round.
-execute if score .time ftest matches 245 run function ftest:check_timer {range:"390..400",name:"the powerup timer starts over in a new round"}
+execute if score .time ftest matches 245 run function ftest:check_timer {range:"90..100",name:"the powerup timer starts over in a new round"}
 execute if score .time ftest matches 246 run scoreboard players set .next_powerup freeze.global 2
-execute if score .time ftest matches 249 run function ftest:check_timer {range:"395..400",name:"the powerup timer repeats"}
+execute if score .time ftest matches 249 run function ftest:check_timer {range:"95..100",name:"the powerup timer repeats"}
 # Win again with 2 seekers.
 execute if score .time ftest matches 250 run team join freeze.seeker @e[tag=ftest.player,team=freeze.hider,limit=1]
 execute if score .time ftest matches 250 run function ftest:freeze_all
