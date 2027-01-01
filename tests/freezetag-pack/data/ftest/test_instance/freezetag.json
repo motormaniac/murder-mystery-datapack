@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "minecraft:always_pass",
+  "structure": "minecraft:empty",
+  "setup_ticks": 180,
+  "max_ticks": 1,
+  "required": true
+}

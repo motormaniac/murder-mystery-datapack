@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "punch": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [{ "id": "#minecraft:is_player_attack", "expected": true }],
+            "direct_entity": { "minecraft:entity_type": "minecraft:player" }
+          }
+        }
+      }
+    }
+  },
+  "rewards": { "function": "freeze:tap/punch" }
+}
