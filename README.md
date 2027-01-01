@@ -37,7 +37,7 @@ Geyser doesn't convert Java packs, and Git Pack Manager doesn't install this one
 ### Install
 1. Run `build-bedrock.bat` to make `geyser/build/murder-mystery.mcpack`.
 2. Copy it to the `packs` folder in Geyser's config folder.
-3. Copy `geyser/custom_mappings/murder-mystery.json` to the `custom_mappings` folder in the same place.
+3. Copy both files in `geyser/custom_mappings/` to the `custom_mappings` folder in the same place. `murder-mystery.json` is for items, and `heads.json` lists the player heads.
 4. In Geyser's config, set `enable-custom-content` to `true`.
 5. Restart the server.
 

@@ -60,6 +60,31 @@ Check everything on both Java and the phone.
 
 **If it fails:** tell characters apart with skins or names instead. Mimic would then need its own design.
 
+### Player heads
+Tests heads in place of leather helmets, using 4 heads that are already on Mojang's servers: a red apple, a blue squid, a yellow ocelot and a green creeper.
+
+**Set up**
+1. Copy `geyser/custom_mappings/heads.json` to the `custom_mappings` folder in Geyser's config folder.
+2. Make sure `enable-custom-content` is `true` in Geyser's config, then restart the server. The log should say `Registered 4 custom skulls as custom blocks.`
+3. Spawn 2 NPCs, as in test 1, so there are 4 characters with the 2 players.
+4. `/function myst:test/outfit/heads`. Run it again if someone joins or dies.
+
+**Clean up:** `/function myst:test/outfit/stop`
+
+Check everything on both Java and the phone.
+
+| Do this | Pass | Fail |
+| --- | --- | --- |
+| Look at the other player | Their head shows, with no skin under the armor | The head is missing or has a default skin, or their own skin shows |
+| Look at the NPCs | The same | The same |
+| Compare Java and the phone | Each character has the same head on both | A head is different or missing on one |
+| Look from about 15 blocks away | You can tell the heads apart | They blur together |
+| Watch someone sprint, jump and look around | The head turns with them and stays on their neck | It floats, lags or is the wrong size |
+| Try to take the head off | It stays on | It comes off |
+| Run `/function myst:test/outfit/body`, then step away | The body wears your head | The head is missing or wrong |
+
+**If it fails only on the phone:** keep the leather helmets, and use heads only in booths.
+
 ## 3. Slots
 **Set up:** `/function myst:test/slots/start`. It replaces whatever is in slots 1 to 4 for every player. Run it again if someone joins.
 
