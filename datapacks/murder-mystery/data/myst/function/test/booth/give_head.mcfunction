@@ -1,0 +1,20 @@
+# Called as each NPC without a head of its own when the booth test starts, so every choice looks different.
+tag @s add myst.test_head
+scoreboard players add .heads myst 1
+execute if score .heads myst matches 1 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Alex"}]
+execute if score .heads myst matches 2 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Blaze"}]
+execute if score .heads myst matches 3 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_CaveSpider"}]
+execute if score .heads myst matches 4 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Chicken"}]
+execute if score .heads myst matches 5 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Cow"}]
+execute if score .heads myst matches 6 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Creeper"}]
+execute if score .heads myst matches 7 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Enderman"}]
+execute if score .heads myst matches 8 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Golem"}]
+execute if score .heads myst matches 9 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Herobrine"}]
+execute if score .heads myst matches 10 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_MushroomCow"}]
+execute if score .heads myst matches 11 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Ocelot"}]
+execute if score .heads myst matches 12 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Pig"}]
+execute if score .heads myst matches 13 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Sheep"}]
+execute if score .heads myst matches 14 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Slime"}]
+execute if score .heads myst matches 15 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Spider"}]
+execute if score .heads myst matches 16 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Squid"}]
+execute if score .heads myst matches 17 run item replace entity @s armor.head with minecraft:player_head[profile={name:"MHF_Villager"}]

@@ -57,7 +57,7 @@ Making choices is always kept separate from interacting with other people. Share
 
 - Every player has their own private booth, where nobody can see or hear them choose.
 - Everyone goes to a booth, even without an ability, so it never reveals who has one.
-- In the booth, copies of the characters you can choose stand in front of you, each with a checkbox. Punch or tap one to tick or untick it.
+- In the booth, the heads of the characters you can choose are in front of you, each with a checkbox. Punch or tap one to tick or untick it.
 - **Confirm** only works with exactly the right number ticked.
 - **Skip** picks at random. In a vote, it votes for nobody.
 - If time runs out, a full set of ticks counts as your choice, even without confirming. Anything else counts as a skip.
@@ -337,11 +337,13 @@ Shown role differs from real role for the Recluse, who sees "Innocent", and for 
 - **NPC skins:** the mannequin `profile` can point to a resource pack texture. Bedrock players through Geyser probably won't see those; skins hosted on Mojang's servers are more likely to work.
 - **Mimic:** a datapack can't change a player's skin. Make the killer invisible without particles, hide their name tag, turn off the locator bar, and keep a mannequin with the copied player's `profile` on top of them. Untested, especially its smoothness and how it looks on Bedrock.
 - **Chest tasks:** check where items end up, not clicks, because tapping an item on Bedrock touch controls may only select it. Datapacks can't stop a chest from being closed.
-- **Choice booths:** build the booths far away and spaced apart, so the map doesn't need them. A datapack can't show an entity to only one player, which is why choices need private booths. The booth mannequins aren't tagged as characters, so punching them isn't a tap. Built, but not tried in game yet. See [booths](specs/booths.md).
+- **Choice booths:** build the booths far away and spaced apart, so the map doesn't need them. A datapack can't show an entity to only one player, which is why choices need private booths. The choices aren't tagged as characters, so punching them isn't a tap. Built, but not tried in game yet. See [booths](specs/booths.md).
 - **Dialog tasks and menus:** these are the fallback if booths don't work. Geyser rebuilds dialogs as plain Bedrock menus without columns, widths, or item icons, so everything must work with text and buttons alone. A chest screen is the only way to get a grid on Bedrock without a resource pack.
 - **Test early on Bedrock:** punch detection, Mimic, and particles shown to specific players.
 
 ### How characters look
+- Every character has a different player head, which is how [booths](specs/booths.md) show them. There are at most 15 characters.
+
 Every player is invisible and wears a full set of leather armor in their own color. Colors tell characters apart, and nothing here needs a resource pack. Only a [test](TESTING.md#2-outfits) of it is built.
 
 - NPCs look the same way, so they blend in with players. **(default)**

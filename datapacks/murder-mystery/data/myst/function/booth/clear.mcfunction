@@ -1,4 +1,3 @@
 # Called to empty a booth. Everything in it is tagged myst.here.
-# Move things out of sight first, so nobody sees the mannequins die.
-execute as @e[tag=myst.booth_part,tag=myst.here] at @s run tp @s ~ ~-1000 ~
+execute at @e[tag=myst.choice,tag=myst.here] run setblock ~ ~ ~ minecraft:light[level=12]
 kill @e[tag=myst.booth_part,tag=myst.here]

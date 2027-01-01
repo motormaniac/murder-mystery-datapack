@@ -1,4 +1,4 @@
-# Called once the booths have loaded. Spawns 2 fake players and 11 NPCs away from the booths.
+# Called once the booths have loaded. Spawns 2 fake players and 13 NPCs away from the booths.
 execute store result score .n mtest if entity @e[type=marker,tag=myst.booth_spot]
 execute store success score .ok mtest if score .n mtest = .booth_count myst.global
 function mtest:pass_if {name:"every booth is built"}
@@ -19,6 +19,8 @@ execute positioned 12 100 -40 run function myst:npc/spawn {name:"H"}
 execute positioned 13 100 -40 run function myst:npc/spawn {name:"I"}
 execute positioned 14 100 -40 run function myst:npc/spawn {name:"J"}
 execute positioned 15 100 -40 run function myst:npc/spawn {name:"K"}
-item replace entity @e[tag=mtest.a] armor.head with leather_helmet
-effect give @e[tag=mtest.a] invisibility infinite 0 true
+execute positioned 16 100 -40 run function myst:npc/spawn {name:"L"}
+execute positioned 17 100 -40 run function myst:npc/spawn {name:"M"}
+item replace entity @e[tag=mtest.a] armor.head with player_head[profile={name:"MHF_Pig"}]
+data modify entity @e[tag=mtest.b,limit=1] profile set value {name:"MHF_Cow"}
 tag @e[tag=myst.npc] add mtest.npc
