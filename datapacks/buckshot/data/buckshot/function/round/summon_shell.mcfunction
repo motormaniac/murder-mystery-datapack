@@ -1,0 +1,3 @@
+# Called at the center of the table for each shell. Takes its color and how far it is from the center.
+$summon minecraft:block_display ~$(x) ~1.2 ~ {Tags:["buckshot.part","buckshot.shell"],block_state:{id:"$(block)"},transformation:{translation:[-0.05f,0.08f,-0.05f],scale:[0.1f,0.2f,0.1f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}
+$summon minecraft:block_display ~$(x) ~1.2 ~ {Tags:["buckshot.part","buckshot.shell"],block_state:{id:"minecraft:gold_block"},transformation:{translation:[-0.055f,0f,-0.055f],scale:[0.11f,0.08f,0.11f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}

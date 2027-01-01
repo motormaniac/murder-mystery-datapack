@@ -38,5 +38,5 @@ Every subsystem, such as booths or kills, must be testable without the others be
 ## Testing
 - Don't test entity interactions, such as players punching each other, on a server. The user tests these manually, so say what needs to be checked in game.
 - For automated tests, such as load errors, scoreboard values and tag logic, only use Minecraft's GameTest runner. Don't start a normal server unless the user asks.
-- Run every test with `SERVER_JAR=<path to the 26.3 server.jar> tests/run.sh`. The tests are in `tests/pack`, and report with `say PASS` or `say FAIL`. Mannequins stand in for players.
+- Run every test with `SERVER_JAR=<path to the 26.3 server.jar> tests/run.sh`. Add `murder-mystery` or `buckshot` to test only that datapack. The tests are in `tests/pack` and `tests/buckshot-pack`, and report with `say PASS` or `say FAIL`. Mannequins stand in for players.
 - The script runs this with Java 25: `java -DbundlerMainClass=net.minecraft.gametest.Main -jar server.jar --packs <folder of packs> --universe <temp folder> --tests <test id>`. Loading errors show up in its output, even if the tests pass.

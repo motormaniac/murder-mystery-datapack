@@ -4,6 +4,7 @@ Minecraft 26.3 datapack and resource pack, deployed with [Git Pack Manager](http
 
 ## Structure
 - `datapacks/murder-mystery/`: the datapack. Functions go in `data/myst/function/`.
+- `datapacks/buckshot/`: a separate datapack with [Buckshot Roulette](docs/BUCKSHOT.md) for 2–4 players. It works with or without the murder mystery datapack. Its namespace is `buckshot`.
 - `resourcepacks/0-base/`: the base resource pack. Every resource pack folder needs a number prefix (`10-name`); lower numbers override higher ones.
 
 Test that it loaded with `/function myst:hello_world`.
@@ -20,7 +21,7 @@ These steps were tested on UltraServers.
     - `repositoryInfo.branch`: `main` (the default is `master`)
     - `enabled`: `true` for both the resource pack and data pack providers
 4. Restart the server and run `/git-pack-manager trigger-update` to pull the packs.
-5. Run `/datapack enable` and press Tab to pick murder-mystery. This is only needed once per world. `/datapack list` shows whether it is enabled.
+5. Run `/datapack enable` and press Tab to pick murder-mystery, buckshot, or both. This is only needed once per world. `/datapack list` shows whether it is enabled.
 
 ### Update automatically on push
 1. In the UltraServers **Network** tab, create a new port and enable "unfiltered" to allow HTTP traffic.

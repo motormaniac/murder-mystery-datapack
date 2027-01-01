@@ -1,0 +1,3 @@
+# Called at a seat. Takes the item's look, name and place.
+$summon minecraft:item_display ^$(x) ^0.95 ^$(z) {Tags:["buckshot.part","buckshot.item","buckshot.new_item"],billboard:"vertical",item:{id:"minecraft:$(id)",count:1},item_display:"gui",transformation:{translation:[0f,0f,0f],scale:[0.26f,0.26f,0.26f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}
+$summon minecraft:text_display ^$(x) ^1.1 ^$(z) {Tags:["buckshot.part","buckshot.item","buckshot.new_item"],billboard:"center",transformation:{translation:[0f,0f,0f],scale:[0.2f,0.2f,0.2f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:"$(name)"}
