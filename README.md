@@ -35,7 +35,7 @@ These steps were tested on UltraServers.
 Geyser doesn't convert Java packs, and Git Pack Manager doesn't install this one, so copy it to the server by hand.
 
 ### Install
-1. Run `build-bedrock.bat` to make `build/murder-mystery.mcpack`.
+1. Run `build-bedrock.bat` to make `geyser/build/murder-mystery.mcpack`.
 2. Copy it to the `packs` folder in Geyser's config folder.
 3. Copy `geyser/custom_mappings/murder-mystery.json` to the `custom_mappings` folder in the same place.
 4. In Geyser's config, set `enable-custom-content` to `true`.
